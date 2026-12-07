@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">六级通 CET-6</string>
+    <string name="title_activity_main">六级通 CET-6</string>
+    <string name="package_name">com.cet6master.app</string>
+    <string name="custom_url_scheme">com.cet6master.app</string>
+</resources>

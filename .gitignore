@@ -1,0 +1,21 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Android local build artifacts & machine-specific SDK paths
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/
+android/.idea/
+*.apk
+*.aab
+*.keystore
+*.jks

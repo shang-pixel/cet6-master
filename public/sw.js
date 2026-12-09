@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cet6-master-v1';
+const CACHE_NAME = 'cet6-master-v2';
 const CORE_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -9,9 +9,10 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -21,18 +22,26 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Network-first for HTML navigations so users get fresh releases immediately when online
+  if (request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(request).then((c) => c || caches.match('/index.html')))
+    );
+    return;
+  }
+
+  // Cache-first for immutable hashed assets
   event.respondWith(
     caches.match(request).then((cached) => {
-      if (cached) {
-        fetch(request)
-          .then((res) => {
-            if (res && res.status === 200) {
-              caches.open(CACHE_NAME).then((cache) => cache.put(request, res.clone()));
-            }
-          })
-          .catch(() => {});
-        return cached;
-      }
+      if (cached) return cached;
       return fetch(request)
         .then((res) => {
           if (res && res.status === 200) {

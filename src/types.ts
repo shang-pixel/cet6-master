@@ -1,4 +1,4 @@
-export type TabId = 'home' | 'vocab' | 'translation' | 'essay';
+export type TabId = 'home' | 'vocab' | 'listening' | 'translation' | 'essay';
 
 export type VocabCategory =
   | '高频动词'
@@ -6,7 +6,8 @@ export type VocabCategory =
   | '社会与经济'
   | '科技与创新'
   | '文化与教育'
-  | '逻辑与抽象';
+  | '逻辑与抽象'
+  | '自定义词库';
 
 export interface VocabItem {
   id: string;
@@ -20,6 +21,47 @@ export interface VocabItem {
   example: string;
   exampleCn: string;
   memoryTip: string;
+  isCustom?: boolean;
+}
+
+export type ListeningScenario =
+  | '校园学术'
+  | '职场商务'
+  | '科技前沿'
+  | '社会民生'
+  | '环境健康'
+  | '新闻播报';
+
+export interface ListeningPhrase {
+  id: string;
+  en: string;
+  zh: string;
+  scenario: ListeningScenario;
+  freq: 4 | 5;
+  tip: string;
+}
+
+export interface ListeningLine {
+  speaker?: string;
+  en: string;
+  zh: string;
+  blanks?: string[];
+}
+
+export interface ListeningPassage {
+  id: string;
+  title: string;
+  titleCn: string;
+  scenario: ListeningScenario;
+  type: '长对话' | '听力篇章' | '讲座/讲话';
+  difficulty: 1 | 2 | 3;
+  lines: ListeningLine[];
+  question: {
+    prompt: string;
+    options: string[];
+    answerIndex: number;
+    explanation: string;
+  };
 }
 
 export type TranslationTopic =
@@ -48,6 +90,23 @@ export interface TranslationSentence {
   en: string;
   keywords: { zh: string; en: string }[];
   tip: string;
+}
+
+export interface ParagraphTranslation {
+  id: string;
+  title: string;
+  yearTag: string;
+  topic: Exclude<TranslationTopic, '万能句型'>;
+  timeLimitMin: number;
+  zh: string;
+  sentences: {
+    zh: string;
+    en: string;
+    keyPoints: string[];
+  }[];
+  fullEn: string;
+  rubric: string[];
+  grammarNotes: string;
 }
 
 export type EssayGenre = '观点思辨' | '现象剖析' | '问题解决' | '名言哲理' | '文化热点';
@@ -108,6 +167,14 @@ export interface DailyActivity {
   wordsReviewed: number;
   translationsPracticed: number;
   essaysStudied: number;
+  listeningPracticed: number;
+}
+
+export interface ParagraphMockRecord {
+  score: number; // 0..15
+  draft: string;
+  usedSeconds: number;
+  completedAt: number;
 }
 
 export interface UserSettings {
@@ -121,9 +188,13 @@ export interface UserSettings {
 
 export interface UserProgressStore {
   vocab: Record<string, WordProgress>;
+  customVocab: VocabItem[];
   starredPhrases: string[];
   starredSentences: string[];
   masteredSentences: string[];
+  paragraphRecords: Record<string, ParagraphMockRecord>;
+  starredListeningPhrases: string[];
+  completedListeningIds: string[];
   starredEssays: string[];
   practicedEssays: string[];
   starredTemplates: string[];

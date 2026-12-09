@@ -20,7 +20,8 @@ interface SettingsModalProps {
 }
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) => {
-  const { store, updateSettings, resetAllProgress, exportStoreJson, importStoreJson } = useApp();
+  const { store, allVocab, updateSettings, resetAllProgress, exportStoreJson, importStoreJson } =
+    useApp();
   const [confirmReset, setConfirmReset] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -41,7 +42,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
     a.download = `cet6-master-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast('已导出本地学习进度备份');
+    showToast('已导出本地学习进度与自定义词库备份');
   };
 
   const handleImportFile = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -60,238 +61,264 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 backdrop-blur-[2px] sm:items-center"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 backdrop-blur-xs sm:items-center"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[460px] max-h-[86vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#F9F8F5] dark:bg-[#151D2C] text-slate-900 dark:text-slate-100 shadow-2xl border border-stone-200/80 dark:border-slate-800 animate-fade-in"
+        className="w-full max-w-[460px] max-h-[88vh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] bg-[#F2F2F7] dark:bg-[#141416] text-[#1C1C1E] dark:text-[#F2F2F7] shadow-2xl border border-black/5 dark:border-white/10 animate-sheet-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-4 bg-[#F9F8F5]/95 dark:bg-[#151D2C]/95 backdrop-blur-md border-b border-stone-200/70 dark:border-slate-800">
-          <h2 className="text-base font-bold tracking-tight">学习设置与备份</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-stone-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
-            aria-label="关闭设置"
-          >
-            <X className="h-4 w-4" />
-          </button>
+        {/* Apple Sheet Grabber + Header */}
+        <div className="sticky top-0 z-10 bg-[#F2F2F7]/92 dark:bg-[#141416]/92 backdrop-blur-xl px-5 pt-2.5 pb-3.5 border-b border-black/[0.06] dark:border-white/[0.08]">
+          <div className="mx-auto mb-2.5 h-1 w-9 rounded-full bg-black/15 dark:bg-white/20" />
+          <div className="flex items-center justify-between">
+            <h2 className="text-[17px] font-bold tracking-tight">偏好设置与数据</h2>
+            <button
+              type="button"
+              onClick={onClose}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.06] dark:bg-white/[0.1] text-slate-600 dark:text-slate-300 active:scale-95"
+              aria-label="关闭设置"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
-        <div className="p-5 space-y-5">
+        <div className="p-4 space-y-5">
           {notice && (
-            <div className="flex items-center gap-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-3.5 py-2.5 text-xs font-medium text-emerald-800 dark:text-emerald-300">
+            <div className="flex items-center gap-2 rounded-2xl bg-[#34C759]/12 border border-[#34C759]/30 px-3.5 py-2.5 text-xs font-semibold text-[#1B7A34] dark:text-[#30D158]">
               <Check className="h-4 w-4 shrink-0" />
               <span>{notice}</span>
             </div>
           )}
 
           {/* Appearance */}
-          <section className="rounded-2xl bg-white dark:bg-slate-900/80 border border-stone-200/70 dark:border-slate-800 p-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">
-                  {settings.darkMode ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          <div>
+            <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              外观显示
+            </p>
+            <section className="apple-card rounded-[20px] px-4 py-3.5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#5856D6]/12 text-[#5856D6] dark:text-[#8E8DFF]">
+                    {settings.darkMode ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+                  </div>
+                  <div>
+                    <p className="text-[14px] font-semibold">深色护眼外观</p>
+                    <p className="text-[11px] text-slate-400">纯黑 OLED 低蓝光夜间界面</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm font-semibold">夜间护眼模式</p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">宿舍关灯背词更柔和</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => updateSettings({ darkMode: !settings.darkMode })}
-                className={`relative h-7 w-12 rounded-full transition-colors ${
-                  settings.darkMode ? 'bg-indigo-600' : 'bg-stone-300 dark:bg-slate-700'
-                }`}
-              >
-                <span
-                  className={`absolute top-1 left-1 h-5 w-5 rounded-full bg-white shadow transition-transform ${
-                    settings.darkMode ? 'translate-x-5' : ''
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={settings.darkMode}
+                  onClick={() => updateSettings({ darkMode: !settings.darkMode })}
+                  className={`relative h-[30px] w-[50px] rounded-full transition-colors duration-200 ${
+                    settings.darkMode ? 'bg-[#34C759]' : 'bg-black/15 dark:bg-white/20'
                   }`}
-                />
-              </button>
-            </div>
-          </section>
-
-          {/* Voice / TTS */}
-          <section className="rounded-2xl bg-white dark:bg-slate-900/80 border border-stone-200/70 dark:border-slate-800 p-4 space-y-4">
-            <div className="flex items-center gap-2 text-sm font-semibold">
-              <Volume2 className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
-              <span>语音朗读 (离线系统 TTS)</span>
-            </div>
-
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs text-slate-600 dark:text-slate-400">发音口音</span>
-              <div className="flex gap-1.5">
-                {(['en-US', 'en-GB'] as const).map((lang) => (
-                  <button
-                    key={lang}
-                    type="button"
-                    onClick={() => updateSettings({ ttsLang: lang })}
-                    className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-colors ${
-                      settings.ttsLang === lang
-                        ? 'bg-indigo-600 text-white'
-                        : 'bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                >
+                  <span
+                    className={`absolute top-[2px] left-[2px] h-[26px] w-[26px] rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                      settings.darkMode ? 'translate-x-5' : ''
                     }`}
-                  >
-                    {lang === 'en-US' ? '美式发音' : '英式发音'}
-                  </button>
-                ))}
+                  />
+                </button>
               </div>
-            </div>
+            </section>
+          </div>
 
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs text-slate-600 dark:text-slate-400">朗读语速</span>
-              <div className="flex gap-1.5">
-                {[
-                  { rate: 0.75, label: '0.75x 慢速' },
-                  { rate: 0.95, label: '1.0x 标准' },
-                  { rate: 1.15, label: '1.15x 提速' },
-                ].map((opt) => (
-                  <button
-                    key={opt.rate}
-                    type="button"
-                    onClick={() => updateSettings({ ttsRate: opt.rate })}
-                    className={`rounded-xl px-2.5 py-1.5 text-xs font-medium transition-colors ${
-                      settings.ttsRate === opt.rate
-                        ? 'bg-indigo-600 text-white'
-                        : 'bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between pt-1">
-              <span className="text-xs text-slate-600 dark:text-slate-400">切卡自动朗读单词</span>
-              <button
-                type="button"
-                onClick={() => updateSettings({ autoSpeakWord: !settings.autoSpeakWord })}
-                className={`relative h-6 w-11 rounded-full transition-colors ${
-                  settings.autoSpeakWord ? 'bg-indigo-600' : 'bg-stone-300 dark:bg-slate-700'
-                }`}
-              >
-                <span
-                  className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${
-                    settings.autoSpeakWord ? 'translate-x-5' : ''
-                  }`}
-                />
-              </button>
-            </div>
-          </section>
-
-          {/* Study Goal & Exam Date */}
-          <section className="rounded-2xl bg-white dark:bg-slate-900/80 border border-stone-200/70 dark:border-slate-800 p-4 space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-                <Target className="h-4 w-4 text-amber-500" />
-                <span>每日背词目标</span>
-              </div>
-              <div className="flex gap-1.5">
-                {[15, 20, 30, 50].map((goal) => (
-                  <button
-                    key={goal}
-                    type="button"
-                    onClick={() => updateSettings({ dailyWordGoal: goal })}
-                    className={`rounded-xl px-2.5 py-1 text-xs font-semibold ${
-                      settings.dailyWordGoal === goal
-                        ? 'bg-amber-500 text-white'
-                        : 'bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-                    }`}
-                  >
-                    {goal}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-                <Calendar className="h-4 w-4 text-indigo-500" />
-                <span>目标考试日期</span>
-              </div>
-              <input
-                type="date"
-                value={settings.examDate}
-                onChange={(e) => updateSettings({ examDate: e.target.value })}
-                className="rounded-xl border border-stone-200 dark:border-slate-700 bg-stone-50 dark:bg-slate-800 px-3 py-1.5 text-xs font-medium outline-none focus:border-indigo-500"
-              />
-            </div>
-          </section>
-
-          {/* Backup & Reset */}
-          <section className="rounded-2xl bg-white dark:bg-slate-900/80 border border-stone-200/70 dark:border-slate-800 p-4 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
-              <Smartphone className="h-3.5 w-3.5" />
-              <span>纯离线本地数据管理</span>
-            </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={handleExport}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-stone-100 dark:bg-slate-800 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 active:scale-95"
-              >
-                <Download className="h-3.5 w-3.5" />
-                <span>导出进度备份</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="flex items-center justify-center gap-1.5 rounded-xl bg-stone-100 dark:bg-slate-800 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 active:scale-95"
-              >
-                <Upload className="h-3.5 w-3.5" />
-                <span>导入恢复进度</span>
-              </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/json"
-                className="hidden"
-                onChange={handleImportFile}
-              />
-            </div>
-
-            {!confirmReset ? (
-              <button
-                type="button"
-                onClick={() => setConfirmReset(true)}
-                className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-rose-200 dark:border-rose-900/60 py-2 text-xs font-medium text-rose-600 dark:text-rose-400"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>重置所有学习记录</span>
-              </button>
-            ) : (
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 p-2.5">
-                <span className="text-xs font-medium text-rose-700 dark:text-rose-300">
-                  确认清空全部背诵与打卡记录？
-                </span>
-                <div className="flex gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => setConfirmReset(false)}
-                    className="rounded-lg bg-white dark:bg-slate-800 px-2.5 py-1 text-xs"
-                  >
-                    取消
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      resetAllProgress();
-                      setConfirmReset(false);
-                      showToast('已重置学习进度');
-                    }}
-                    className="rounded-lg bg-rose-600 px-2.5 py-1 text-xs font-semibold text-white"
-                  >
-                    确认清空
-                  </button>
+          {/* Speech */}
+          <div>
+            <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              离线英语发音 (TTS)
+            </p>
+            <section className="apple-card rounded-[20px] divide-y divide-black/[0.06] dark:divide-white/[0.07]">
+              <div className="flex items-center justify-between gap-2 px-4 py-3">
+                <div className="flex items-center gap-2.5 text-[13px] font-medium">
+                  <Volume2 className="h-4 w-4 text-[#007AFF] dark:text-[#0A84FF]" />
+                  <span>发音口音</span>
+                </div>
+                <div className="flex rounded-xl bg-black/[0.05] dark:bg-white/[0.08] p-0.5">
+                  {(['en-US', 'en-GB'] as const).map((lang) => (
+                    <button
+                      key={lang}
+                      type="button"
+                      onClick={() => updateSettings({ ttsLang: lang })}
+                      className={`rounded-[9px] px-3 py-1 text-xs font-semibold transition-all ${
+                        settings.ttsLang === lang
+                          ? 'bg-white dark:bg-[#2C2C2E] text-[#1C1C1E] dark:text-white shadow-xs'
+                          : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
+                      {lang === 'en-US' ? '美音' : '英音'}
+                    </button>
+                  ))}
                 </div>
               </div>
-            )}
-          </section>
+
+              <div className="flex items-center justify-between gap-2 px-4 py-3">
+                <span className="text-[13px] font-medium">默认语速</span>
+                <div className="flex rounded-xl bg-black/[0.05] dark:bg-white/[0.08] p-0.5">
+                  {[
+                    { rate: 0.75, label: '0.75x' },
+                    { rate: 0.95, label: '1.0x' },
+                    { rate: 1.15, label: '1.15x' },
+                  ].map((opt) => (
+                    <button
+                      key={opt.rate}
+                      type="button"
+                      onClick={() => updateSettings({ ttsRate: opt.rate })}
+                      className={`rounded-[9px] px-2.5 py-1 text-xs font-semibold tabular-nums transition-all ${
+                        settings.ttsRate === opt.rate
+                          ? 'bg-white dark:bg-[#2C2C2E] text-[#1C1C1E] dark:text-white shadow-xs'
+                          : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between px-4 py-3">
+                <span className="text-[13px] font-medium">切卡自动朗读单词</span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={settings.autoSpeakWord}
+                  onClick={() => updateSettings({ autoSpeakWord: !settings.autoSpeakWord })}
+                  className={`relative h-[30px] w-[50px] rounded-full transition-colors duration-200 ${
+                    settings.autoSpeakWord ? 'bg-[#34C759]' : 'bg-black/15 dark:bg-white/20'
+                  }`}
+                >
+                  <span
+                    className={`absolute top-[2px] left-[2px] h-[26px] w-[26px] rounded-full bg-white shadow-sm transition-transform duration-200 ${
+                      settings.autoSpeakWord ? 'translate-x-5' : ''
+                    }`}
+                  />
+                </button>
+              </div>
+            </section>
+          </div>
+
+          {/* Goals */}
+          <div>
+            <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              备考计划
+            </p>
+            <section className="apple-card rounded-[20px] divide-y divide-black/[0.06] dark:divide-white/[0.07]">
+              <div className="flex items-center justify-between gap-2 px-4 py-3">
+                <div className="flex items-center gap-2 text-[13px] font-medium">
+                  <Target className="h-4 w-4 text-[#FF9500]" />
+                  <span>每日背词目标</span>
+                </div>
+                <div className="flex gap-1">
+                  {[15, 20, 30, 50].map((goal) => (
+                    <button
+                      key={goal}
+                      type="button"
+                      onClick={() => updateSettings({ dailyWordGoal: goal })}
+                      className={`rounded-xl px-2.5 py-1 text-xs font-bold tabular-nums transition-colors ${
+                        settings.dailyWordGoal === goal
+                          ? 'bg-[#007AFF] text-white'
+                          : 'bg-black/[0.05] dark:bg-white/[0.08] text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      {goal}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 px-4 py-3">
+                <div className="flex items-center gap-2 text-[13px] font-medium">
+                  <Calendar className="h-4 w-4 text-[#007AFF]" />
+                  <span>目标考试日期</span>
+                </div>
+                <input
+                  type="date"
+                  value={settings.examDate}
+                  onChange={(e) => updateSettings({ examDate: e.target.value })}
+                  className="rounded-xl border border-black/10 dark:border-white/10 bg-black/[0.04] dark:bg-white/[0.06] px-3 py-1.5 text-xs font-semibold tabular-nums outline-none focus:border-[#007AFF]"
+                />
+              </div>
+            </section>
+          </div>
+
+          {/* Data & About */}
+          <div>
+            <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              离线数据备份 · v2.0.0（总词库 {allVocab.length} 词）
+            </p>
+            <section className="apple-card rounded-[20px] p-4 space-y-3">
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                <Smartphone className="h-3.5 w-3.5" />
+                <span>纯本地离线保存，零账号无追踪，可随时导出换机恢复</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleExport}
+                  className="flex items-center justify-center gap-1.5 rounded-2xl bg-[#007AFF]/10 text-[#007AFF] dark:bg-[#0A84FF]/15 dark:text-[#64B5FF] py-2.5 text-xs font-bold active:scale-[0.98]"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>导出 JSON 备份</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="flex items-center justify-center gap-1.5 rounded-2xl bg-black/[0.05] dark:bg-white/[0.08] py-2.5 text-xs font-bold active:scale-[0.98]"
+                >
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>导入恢复备份</span>
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="application/json"
+                  className="hidden"
+                  onChange={handleImportFile}
+                />
+              </div>
+
+              {!confirmReset ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(true)}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-2xl bg-[#FF3B30]/8 py-2.5 text-xs font-semibold text-[#FF3B30] dark:text-[#FF453A] active:scale-[0.98]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>重置全部学习与自定义记录</span>
+                </button>
+              ) : (
+                <div className="flex items-center justify-between gap-2 rounded-2xl bg-[#FF3B30]/10 p-3">
+                  <span className="text-xs font-semibold text-[#D70015] dark:text-[#FF6961]">
+                    确认清空全部进度与自定义词条？
+                  </span>
+                  <div className="flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setConfirmReset(false)}
+                      className="rounded-xl bg-white dark:bg-[#2C2C2E] px-3 py-1.5 text-xs font-semibold"
+                    >
+                      取消
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        resetAllProgress();
+                        setConfirmReset(false);
+                        showToast('已重置学习记录');
+                      }}
+                      className="rounded-xl bg-[#FF3B30] px-3 py-1.5 text-xs font-bold text-white"
+                    >
+                      确认清空
+                    </button>
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
         </div>
       </div>
     </div>

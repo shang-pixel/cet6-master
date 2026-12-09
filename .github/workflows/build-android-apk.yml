@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build-apk:
-    name: Build Android Debug APK
+    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
@@ -60,7 +60,7 @@ jobs:
       - name: Rename APK with version
         run: |
           TAG_NAME="${GITHUB_REF_NAME:-dev}"
-          cp android/app/build/outputs/apk/debug/app-debug.apk "CET6-Master-${TAG_NAME}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "CET6-Master-${TAG_NAME}-debug.apk"
 
       - name: Upload APK build artifact
         uses: actions/upload-artifact@v4

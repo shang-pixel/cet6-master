@@ -19,7 +19,6 @@ export function getTodayKey(date = new Date()): string {
 }
 
 export function getNextDefaultExamDate(): string {
-  // Default to upcoming June or December CET-6 Saturday target
   const now = new Date();
   const y = now.getFullYear();
   const m = now.getMonth() + 1;
@@ -44,9 +43,13 @@ export const DEFAULT_SETTINGS: UserSettings = {
 export function createDefaultStore(): UserProgressStore {
   return {
     vocab: {},
+    customVocab: [],
     starredPhrases: ['tp01', 'tp02', 'tp27', 'tp39'],
     starredSentences: ['ts01'],
     masteredSentences: [],
+    paragraphRecords: {},
+    starredListeningPhrases: ['lp01', 'lp11', 'lp21'],
+    completedListeningIds: [],
     starredEssays: ['e01'],
     practicedEssays: [],
     starredTemplates: ['et01', 'et18', 'et24'],
@@ -66,6 +69,10 @@ export function loadStore(): UserProgressStore {
       ...defaults,
       ...parsed,
       vocab: parsed.vocab ?? defaults.vocab,
+      customVocab: Array.isArray(parsed.customVocab) ? parsed.customVocab : [],
+      paragraphRecords: parsed.paragraphRecords ?? {},
+      starredListeningPhrases: parsed.starredListeningPhrases ?? defaults.starredListeningPhrases,
+      completedListeningIds: parsed.completedListeningIds ?? [],
       dailyLog: parsed.dailyLog ?? defaults.dailyLog,
       settings: {
         ...DEFAULT_SETTINGS,
@@ -109,7 +116,7 @@ export function gradeWordProgress(
       level: 0,
       wrongCount: base.wrongCount + 1,
       lastReviewedAt: now,
-      nextReviewAt: now + 5 * 60 * 1000, // 5 minutes later
+      nextReviewAt: now + 5 * 60 * 1000,
     };
   }
 
@@ -119,11 +126,10 @@ export function gradeWordProgress(
       status: 'learning',
       level: Math.max(1, Math.min(base.level, 2)),
       lastReviewedAt: now,
-      nextReviewAt: now + 12 * 60 * 60 * 1000, // 12 hours later
+      nextReviewAt: now + 12 * 60 * 60 * 1000,
     };
   }
 
-  // rating === 'good'
   const nextLevel = Math.min(base.level + 1, REVIEW_INTERVALS_DAYS.length);
   const days = REVIEW_INTERVALS_DAYS[Math.min(nextLevel - 1, REVIEW_INTERVALS_DAYS.length - 1)];
   return {
@@ -138,22 +144,25 @@ export function gradeWordProgress(
 export function buildStudyQueue(
   allWords: VocabItem[],
   vocabProgress: Record<string, WordProgress>,
-  filter: 'smart' | 'starred' | 'weak' = 'smart',
+  filter: 'smart' | 'starred' | 'weak' | 'custom' = 'smart',
   now = Date.now()
 ): VocabItem[] {
+  if (filter === 'custom') {
+    return allWords.filter((w) => w.isCustom);
+  }
+
   if (filter === 'starred') {
     const starred = allWords.filter((w) => vocabProgress[w.id]?.starred);
-    return starred.length > 0 ? starred : allWords.slice(0, 20);
+    return starred;
   }
 
   if (filter === 'weak') {
-    const weak = allWords
+    return allWords
       .filter((w) => {
         const p = vocabProgress[w.id];
         return p && (p.status === 'learning' || p.wrongCount > 0);
       })
       .sort((a, b) => (vocabProgress[b.id]?.wrongCount ?? 0) - (vocabProgress[a.id]?.wrongCount ?? 0));
-    return weak;
   }
 
   const dueReview: VocabItem[] = [];
@@ -183,16 +192,148 @@ export function buildStudyQueue(
   return [...dueReview, ...unseenHigh, ...unseenNormal, ...futureReview];
 }
 
+/**
+ * Parse user-pasted or uploaded custom vocabulary lists.
+ * Supports:
+ * - JSON array: [{ "word": "ephemeral", "meaning": "短暂的", "phonetic": "...", "example": "..." }]
+ * - Delimited lines:
+ *   - word | meaning
+ *   - word | phonetic | pos | meaning | example
+ *   - word - meaning
+ *   - word, meaning  /  word<TAB>meaning
+ */
+export function parseCustomVocabText(
+  rawText: string,
+  existingWords: Set<string>
+): { items: VocabItem[]; skipped: number } {
+  const trimmed = rawText.trim();
+  if (!trimmed) return { items: [], skipped: 0 };
+
+  const items: VocabItem[] = [];
+  let skipped = 0;
+  const seen = new Set(Array.from(existingWords).map((w) => w.toLowerCase()));
+  const stamp = Date.now();
+
+  const pushEntry = (
+    word: string,
+    meaning: string,
+    phonetic = '',
+    pos = 'n./v.',
+    example = '',
+    exampleCn = '',
+    memoryTip = ''
+  ) => {
+    const cleanWord = word.trim();
+    const cleanMeaning = meaning.trim();
+    if (!cleanWord || !cleanMeaning || cleanWord.length > 60) {
+      skipped += 1;
+      return;
+    }
+    const key = cleanWord.toLowerCase();
+    if (seen.has(key)) {
+      skipped += 1;
+      return;
+    }
+    seen.add(key);
+    items.push({
+      id: `custom-${stamp}-${items.length + 1}`,
+      word: cleanWord,
+      phonetic: phonetic.trim() || '/自定义/',
+      pos: pos.trim() || '词条',
+      meaning: cleanMeaning,
+      freq: 5,
+      category: '自定义词库',
+      collocations: [],
+      example: example.trim() || `Review "${cleanWord}" in context for CET-6.`,
+      exampleCn: exampleCn.trim() || `在语境中巩固自定义词汇「${cleanWord}」。`,
+      memoryTip: memoryTip.trim() || '自定义导入词汇，已加入艾宾浩斯智能复习队列。',
+      isCustom: true,
+    });
+  };
+
+  if (trimmed.startsWith('[')) {
+    try {
+      const arr = JSON.parse(trimmed) as Array<Record<string, unknown>>;
+      if (Array.isArray(arr)) {
+        for (const obj of arr) {
+          pushEntry(
+            String(obj.word ?? ''),
+            String(obj.meaning ?? ''),
+            String(obj.phonetic ?? ''),
+            String(obj.pos ?? ''),
+            String(obj.example ?? ''),
+            String(obj.exampleCn ?? ''),
+            String(obj.memoryTip ?? '')
+          );
+        }
+        return { items, skipped };
+      }
+    } catch {
+      // fall through to line parser
+    }
+  }
+
+  const lines = trimmed.split(/\r?\n/);
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+
+    if (line.includes('|')) {
+      const cols = line.split('|').map((s) => s.trim());
+      if (cols.length >= 4) {
+        pushEntry(cols[0], cols[3], cols[1], cols[2], cols[4] ?? '', cols[5] ?? '');
+      } else if (cols.length >= 2) {
+        pushEntry(cols[0], cols[1], '', '词条', cols[2] ?? '');
+      } else {
+        skipped += 1;
+      }
+      continue;
+    }
+
+    if (line.includes('\t')) {
+      const cols = line.split('\t').map((s) => s.trim());
+      if (cols.length >= 2) {
+        pushEntry(cols[0], cols[1], '', '词条', cols[2] ?? '');
+      } else {
+        skipped += 1;
+      }
+      continue;
+    }
+
+    const dashMatch = line.match(/^([A-Za-z][A-Za-z\s'-]{0,48}?)\s*(?:[-–—:：,，])\s*(.+)$/);
+    if (dashMatch) {
+      pushEntry(dashMatch[1], dashMatch[2]);
+      continue;
+    }
+
+    // Fallback: English word followed by whitespace then Chinese meaning
+    const cnSplit = line.match(/^([A-Za-z][A-Za-z\s'-]{0,48}?)\s+([\u4e00-\u9fa5].+)$/);
+    if (cnSplit) {
+      pushEntry(cnSplit[1], cnSplit[2]);
+    } else {
+      skipped += 1;
+    }
+  }
+
+  return { items, skipped };
+}
+
 export function calculateStreak(dailyLog: Record<string, DailyActivity>): number {
   let streak = 0;
   const cursor = new Date();
 
   const hasActivity = (key: string) => {
     const a = dailyLog[key];
-    return !!a && a.wordsReviewed + a.translationsPracticed + a.essaysStudied > 0;
+    return (
+      !!a &&
+      (a.wordsReviewed ?? 0) +
+        (a.translationsPracticed ?? 0) +
+        (a.essaysStudied ?? 0) +
+        (a.listeningPracticed ?? 0) >
+        0
+    );
   };
 
-  // If today has no activity yet, check starting from yesterday so streak doesn't appear broken mid-day
   if (!hasActivity(getTodayKey(cursor))) {
     cursor.setDate(cursor.getDate() - 1);
   }
@@ -218,7 +359,11 @@ export function getLast7DaysActivity(
     const key = getTodayKey(d);
     const entry = dailyLog[key];
     const words = entry?.wordsReviewed ?? 0;
-    const total = words + (entry?.translationsPracticed ?? 0) * 2 + (entry?.essaysStudied ?? 0) * 5;
+    const total =
+      words +
+      (entry?.translationsPracticed ?? 0) * 2 +
+      (entry?.essaysStudied ?? 0) * 5 +
+      (entry?.listeningPracticed ?? 0) * 3;
     result.push({
       dateKey: key,
       label: i === 0 ? '今日' : `周${days[d.getDay()]}`,

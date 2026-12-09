@@ -1,10 +1,12 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import type { UserProgressStore, UserSettings } from '../types';
+import type { ParagraphMockRecord, UserProgressStore, UserSettings, VocabItem } from '../types';
+import { VOCAB_LIST } from '../data/vocab';
 import {
   createDefaultStore,
   getTodayKey,
   gradeWordProgress,
   loadStore,
+  parseCustomVocabText,
   saveStore,
   type ReviewRating,
 } from '../utils/storage';
@@ -12,15 +14,24 @@ import { ttsService } from '../utils/tts';
 
 interface AppContextValue {
   store: UserProgressStore;
+  allVocab: VocabItem[];
   speakingId: string | null;
-  speak: (id: string, text: string) => void;
+  speakingLineIndex: number | null;
+  speak: (id: string, text: string, rateOverride?: number) => void;
+  speakSequence: (id: string, lines: string[], rateOverride?: number, pauseMs?: number) => void;
   stopSpeak: () => void;
   reviewWord: (wordId: string, rating: ReviewRating) => void;
   toggleStarWord: (wordId: string) => void;
+  importCustomVocab: (rawText: string) => { added: number; skipped: number };
+  removeCustomVocab: (wordId: string) => void;
   toggleStarPhrase: (phraseId: string) => void;
   toggleStarSentence: (sentenceId: string) => void;
   toggleMasteredSentence: (sentenceId: string) => void;
   recordTranslationPractice: () => void;
+  saveParagraphRecord: (paragraphId: string, record: ParagraphMockRecord) => void;
+  toggleStarListeningPhrase: (phraseId: string) => void;
+  toggleCompletedListening: (passageId: string) => void;
+  recordListeningPractice: () => void;
   toggleStarEssay: (essayId: string) => void;
   togglePracticedEssay: (essayId: string) => void;
   toggleStarTemplate: (templateId: string) => void;
@@ -38,7 +49,10 @@ function toggleInList(list: string[], id: string): string[] {
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [store, setStore] = useState<UserProgressStore>(() => loadStore());
-  const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [speakingState, setSpeakingState] = useState<{ id: string | null; lineIndex: number | null }>({
+    id: null,
+    lineIndex: null,
+  });
 
   useEffect(() => {
     saveStore(store);
@@ -54,15 +68,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [store.settings.darkMode]);
 
   useEffect(() => {
-    return ttsService.subscribe(setSpeakingId);
+    return ttsService.subscribe(setSpeakingState);
   }, []);
 
+  const allVocab = useMemo<VocabItem[]>(
+    () => [...store.customVocab, ...VOCAB_LIST],
+    [store.customVocab]
+  );
+
   const speak = useCallback(
-    (id: string, text: string) => {
+    (id: string, text: string, rateOverride?: number) => {
       void ttsService.speak(id, {
         text,
         lang: store.settings.ttsLang,
-        rate: store.settings.ttsRate,
+        rate: rateOverride ?? store.settings.ttsRate,
+      });
+    },
+    [store.settings.ttsLang, store.settings.ttsRate]
+  );
+
+  const speakSequence = useCallback(
+    (id: string, lines: string[], rateOverride?: number, pauseMs = 650) => {
+      void ttsService.speakSequence(id, lines, {
+        lang: store.settings.ttsLang,
+        rate: rateOverride ?? store.settings.ttsRate,
+        pauseMs,
       });
     },
     [store.settings.ttsLang, store.settings.ttsRate]
@@ -75,19 +105,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const bumpDaily = useCallback(
     (
       prev: UserProgressStore,
-      field: 'wordsReviewed' | 'translationsPracticed' | 'essaysStudied'
+      field: 'wordsReviewed' | 'translationsPracticed' | 'essaysStudied' | 'listeningPracticed'
     ) => {
       const today = getTodayKey();
       const cur = prev.dailyLog[today] ?? {
         wordsReviewed: 0,
         translationsPracticed: 0,
         essaysStudied: 0,
+        listeningPracticed: 0,
       };
       return {
         ...prev.dailyLog,
         [today]: {
           ...cur,
-          [field]: cur[field] + 1,
+          [field]: (cur[field] ?? 0) + 1,
         },
       };
     },
@@ -128,6 +159,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   }, []);
 
+  const importCustomVocab = useCallback(
+    (rawText: string) => {
+      const existingSet = new Set(allVocab.map((w) => w.word.toLowerCase()));
+      const { items, skipped } = parseCustomVocabText(rawText, existingSet);
+      if (items.length > 0) {
+        setStore((prev) => ({
+          ...prev,
+          customVocab: [...items, ...prev.customVocab],
+        }));
+      }
+      return { added: items.length, skipped };
+    },
+    [allVocab]
+  );
+
+  const removeCustomVocab = useCallback((wordId: string) => {
+    setStore((prev) => {
+      const nextVocab = { ...prev.vocab };
+      delete nextVocab[wordId];
+      return {
+        ...prev,
+        customVocab: prev.customVocab.filter((w) => w.id !== wordId),
+        vocab: nextVocab,
+      };
+    });
+  }, []);
+
   const toggleStarPhrase = useCallback((phraseId: string) => {
     setStore((prev) => ({
       ...prev,
@@ -160,6 +218,48 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setStore((prev) => ({
       ...prev,
       dailyLog: bumpDaily(prev, 'translationsPracticed'),
+    }));
+  }, [bumpDaily]);
+
+  const saveParagraphRecord = useCallback(
+    (paragraphId: string, record: ParagraphMockRecord) => {
+      setStore((prev) => ({
+        ...prev,
+        paragraphRecords: {
+          ...prev.paragraphRecords,
+          [paragraphId]: record,
+        },
+        dailyLog: bumpDaily(prev, 'translationsPracticed'),
+      }));
+    },
+    [bumpDaily]
+  );
+
+  const toggleStarListeningPhrase = useCallback((phraseId: string) => {
+    setStore((prev) => ({
+      ...prev,
+      starredListeningPhrases: toggleInList(prev.starredListeningPhrases, phraseId),
+    }));
+  }, []);
+
+  const toggleCompletedListening = useCallback(
+    (passageId: string) => {
+      setStore((prev) => {
+        const already = prev.completedListeningIds.includes(passageId);
+        return {
+          ...prev,
+          completedListeningIds: toggleInList(prev.completedListeningIds, passageId),
+          dailyLog: already ? prev.dailyLog : bumpDaily(prev, 'listeningPracticed'),
+        };
+      });
+    },
+    [bumpDaily]
+  );
+
+  const recordListeningPractice = useCallback(() => {
+    setStore((prev) => ({
+      ...prev,
+      dailyLog: bumpDaily(prev, 'listeningPracticed'),
     }));
   }, [bumpDaily]);
 
@@ -215,6 +315,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setStore({
         ...defaults,
         ...parsed,
+        customVocab: Array.isArray(parsed.customVocab) ? parsed.customVocab : [],
+        paragraphRecords: parsed.paragraphRecords ?? {},
+        starredListeningPhrases: parsed.starredListeningPhrases ?? defaults.starredListeningPhrases,
+        completedListeningIds: parsed.completedListeningIds ?? [],
         settings: { ...defaults.settings, ...(parsed.settings ?? {}) },
       });
       return true;
@@ -226,15 +330,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const value = useMemo<AppContextValue>(
     () => ({
       store,
-      speakingId,
+      allVocab,
+      speakingId: speakingState.id,
+      speakingLineIndex: speakingState.lineIndex,
       speak,
+      speakSequence,
       stopSpeak,
       reviewWord,
       toggleStarWord,
+      importCustomVocab,
+      removeCustomVocab,
       toggleStarPhrase,
       toggleStarSentence,
       toggleMasteredSentence,
       recordTranslationPractice,
+      saveParagraphRecord,
+      toggleStarListeningPhrase,
+      toggleCompletedListening,
+      recordListeningPractice,
       toggleStarEssay,
       togglePracticedEssay,
       toggleStarTemplate,
@@ -245,15 +358,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }),
     [
       store,
-      speakingId,
+      allVocab,
+      speakingState,
       speak,
+      speakSequence,
       stopSpeak,
       reviewWord,
       toggleStarWord,
+      importCustomVocab,
+      removeCustomVocab,
       toggleStarPhrase,
       toggleStarSentence,
       toggleMasteredSentence,
       recordTranslationPractice,
+      saveParagraphRecord,
+      toggleStarListeningPhrase,
+      toggleCompletedListening,
+      recordListeningPractice,
       toggleStarEssay,
       togglePracticedEssay,
       toggleStarTemplate,

@@ -1,8 +1,13 @@
 import { ESSAYS_PART_1 } from './essaysPart1';
 import { ESSAYS_PART_2, ESSAY_TEMPLATES } from './essaysPart2';
+import { ESSAYS_PART_3 } from './essaysPart3';
 import type { EssayGenre, PredictedEssay, TemplateCategory } from '../types';
 
-export const PREDICTED_ESSAYS: PredictedEssay[] = [...ESSAYS_PART_1, ...ESSAYS_PART_2];
+export const PREDICTED_ESSAYS: PredictedEssay[] = [
+  ...ESSAYS_PART_1,
+  ...ESSAYS_PART_2,
+  ...ESSAYS_PART_3,
+];
 export { ESSAY_TEMPLATES };
 
 export const ESSAY_GENRES: EssayGenre[] = [

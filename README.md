@@ -4,32 +4,32 @@
 
 # 六级通 CET-6 (`cet6-master`)
 
-**纯离线、零广告、开箱即用的大学英语六级（CET-6）安卓备考助手**
+**纯离线、零广告、Apple 级交互体验的大学英语六级（CET-6）安卓备考助手**
 
-高频考试词库（艾宾浩斯间隔复习） · 常考汉译英热点自测 · 高分押题作文与挖空背诵 · 原生离线英语朗读
+520+ 真题词库与自定义导入 · 六级精听跟读与听写 · 30 分钟段落翻译模拟 · 12 篇押题作文挖空背诵
 
 <p>
   <a href="https://github.com/shang-pixel/cet6-master/releases/latest">
-    <img src="https://img.shields.io/github/v/release/shang-pixel/cet6-master?style=flat-square&logo=android&logoColor=white&color=3B5BDB&label=Download%20APK" alt="Latest Release" />
+    <img src="https://img.shields.io/github/v/release/shang-pixel/cet6-master?style=flat-square&logo=android&logoColor=white&color=007AFF&label=Download%20Release%20APK" alt="Latest Release" />
   </a>
   <a href="https://github.com/shang-pixel/cet6-master/actions/workflows/build-android-apk.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/shang-pixel/cet6-master/build-android-apk.yml?style=flat-square&logo=githubactions&logoColor=white&label=Android%20APK%20CI" alt="Build Status" />
   </a>
-  <img src="https://img.shields.io/badge/Android-7.0%2B%20(API%2024~36)-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 7.0+" />
+  <img src="https://img.shields.io/badge/Android-7.0%2B%20(API%2024~36)-34C759?style=flat-square&logo=android&logoColor=white" alt="Android 7.0+" />
   <img src="https://img.shields.io/badge/React%2019-TypeScript%205-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
   <img src="https://img.shields.io/badge/Capacitor-8-119EFF?style=flat-square&logo=capacitor&logoColor=white" alt="Capacitor 8" />
   <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/shang-pixel/cet6-master?style=flat-square&color=059669" alt="MIT License" />
+    <img src="https://img.shields.io/github/license/shang-pixel/cet6-master?style=flat-square&color=34C759" alt="MIT License" />
   </a>
 </p>
 
 <p>
-  <a href="#-界面实机预览">📱 界面预览</a> ·
+  <a href="#-v20-实机界面预览">📱 界面预览</a> ·
   <a href="#-核心功能亮点">✨ 核心功能</a> ·
+  <a href="#-内置离线题库规模">📊 题库规模</a> ·
   <a href="#-下载与安装使用">📥 下载安装</a> ·
   <a href="#-技术架构">🏗️ 技术架构</a> ·
-  <a href="#-本地开发与编译-apk">🛠️ 本地编译</a> ·
-  <a href="#-后续规划">🗺️ 路线图</a>
+  <a href="#-本地开发与正式签名编译">🛠️ 本地编译</a>
 </p>
 
 </div>
@@ -38,33 +38,33 @@
 
 ## 📖 项目简介
 
-**六级通 CET-6** 是专为大学英语六级备考打造的轻量级移动端离线学习应用（安装包仅约 **4.1 MB**）。针对六级冲刺期最容易提分的三大板块——**核心高频词汇、中国文化与政经翻译、热点押题写作**——内置经过校对的结构化真题级离线题库，断网、无注册、无开屏广告，打开即可随时在宿舍、地铁或图书馆高效刷题。
+**六级通 CET-6** 是一款面向大学英语六级备考的全离线安卓学习应用（正式签名版安装包仅约 **3.34 MB**）。v2.0 全面参考 **Apple Human Interface Guidelines (HIG)** 重构视觉与交互体系——采用大标题折叠毛玻璃顶栏、悬浮液态毛玻璃五标签底栏、Apple Fitness 风格 SVG 每日打卡圆环与纯黑 OLED 深色护眼模式，并将离线题库完整扩展至 **词汇 + 听力 + 翻译 + 写作** 四大六级核心板块。
 
 ---
 
-## 📱 界面实机预览
+## 📱 v2.0 实机界面预览
 
 <table>
   <tr>
     <td align="center" width="25%">
-      <img src="docs/screenshots/home.png" alt="今日备考看板" width="210" />
+      <img src="docs/screenshots/home.png" alt="今日备考看板" width="205" />
       <br />
-      <sub><b>今日备考看板</b><br />倒计时 · 连续打卡 · 活跃度</sub>
+      <sub><b>今日看板 · Apple 风格</b><br />打卡圆环 · Bento 统计 · 毛玻璃底栏</sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/screenshots/vocab.png" alt="高频单词记忆卡片" width="210" />
+      <img src="docs/screenshots/vocab-dark.png" alt="OLED 夜间词库闪卡" width="205" />
       <br />
-      <sub><b>高频单词记忆卡片</b><br />艾宾浩斯队列 · 搭配 · 速记</sub>
+      <sub><b>520+ 词库 · OLED 深色模式</b><br />左右滑动切卡 · 艾宾浩斯 · 自定义导入</sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/screenshots/translation.png" alt="常考翻译整句自测" width="210" />
+      <img src="docs/screenshots/listening.png" alt="六级精听跟读与听写" width="205" />
       <br />
-      <sub><b>常考翻译整句自测</b><br />改革开放 · 得分点高亮 · 技巧</sub>
+      <sub><b>全新精听跟读与听写</b><br />三档语速 · 2.2s 跟读停顿 · 挖空核对</sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/screenshots/essay.png" alt="押题作文挖空背诵" width="210" />
+      <img src="docs/screenshots/translation.png" alt="30分钟段落翻译模拟" width="205" />
       <br />
-      <sub><b>押题作文挖空背诵</b><br />一键遮盖词伙 · 点击核对</sub>
+      <sub><b>30 分钟段落翻译模拟</b><br />逐句采分点高亮 · 15 分制自评</sub>
     </td>
   </tr>
 </table>
@@ -73,65 +73,64 @@
 
 ## ✨ 核心功能亮点
 
-### 1. 今日备考看板
-- **考试倒计时 & 每日目标**：自定义目标 CET-6 考试日期与每日背词数量（15 / 20 / 30 / 50 词），实时追踪完成进度与连续打卡天数。
-- **每日学习推送**：按日期自动轮换今日常考翻译热词与必背写作金句，搭配近 7 天学习活跃度柱状图。
+### 1. 今日备考看板（Apple Health / Fitness 风格）
+- **SVG 每日目标圆环**：实时展示当日背词目标完成百分比、考试倒计时与连续打卡天数。
+- **2×2 Bento 核心指标**：词库、听力、翻译、写作进度一目了然，搭配 4 大高频冲刺入口与近 7 天学习活跃度统计。
 
-### 2. 高频考试词库（内置 120 真题核心词）
-- **六大高频分类**：`高频动词` · `学术形容词` · `社会与经济` · `科技与创新` · `文化与教育` · `逻辑与抽象`，每条词汇均配有 **IPA 音标、考频星级、真题高频搭配、双语真题例句、词根词缀速记点拨**。
-- **艾宾浩斯间隔复习卡片**：
-  - 点击 **「不认识」**：本轮队列中 3 张卡片后自动重现，并标记 5 分钟复习；
-  - 点击 **「模糊」**：12 小时后安排巩固；
-  - 点击 **「认识」**：按 `1 天 → 3 天 → 7 天 → 15 天 → 30 天` 递增间隔排入复习计划。
-- **多模式训练**：支持「记忆卡片」「高频词表（中英即时搜索 + 生词本/掌握状态筛选）」「极速 10 词四选一自测（错题自动归入易错巩固）」。
+### 2. 高频考试词库（520 真题核心词 + 自定义词表导入）
+- **520 个零重复六级真题核心词**：覆盖 `高频动词` · `学术形容词` · `社会与经济` · `科技与创新` · `文化与教育` · `逻辑与抽象` 6 大考纲分类，每词均含 IPA 音标、考频星级、真题搭配、双语例句与词根速记。
+- **左右滑动手势闪卡**：支持触控**右滑标记掌握 / 左滑本轮重测** + 底部三档艾宾浩斯复习调度（`5分钟 / 12小时 / 1→3→7→15→30天`）。
+- **个人自定义词表导入**：支持直接粘贴 `单词 - 释义` / `单词 | 音标 | 词性 | 释义 | 例句` 或上传 `.txt / .csv / .json` 文件，自动去重并无缝纳入闪卡队列、全局搜索与 10 词测验。
 
-### 3. 常考翻译短句（72 条高频热词 + 24 句真题整句）
-- **六大必考主题**：政策与经济（改革开放 `reform and opening-up`、高质量发展、乡村振兴、共同富裕、新质生产力、一带一路、人类命运共同体）、科技与创新（高铁网、移动支付、新能源汽车、人工智能、载人航天）、文化与传统（非物质文化遗产、丝绸之路、中医、二十四节气、茶文化）、生态与环保（双碳目标、绿水青山就是金山银山、生物多样性）、教育与民生（人口老龄化、终身学习、社会保障）以及万能句型。
-- **短语遮盖自测**：一键隐藏全部英文译法，点击任意卡片核对。
-- **整句互动自测**：先读中文 → 按需展开「核心词提示」→ 可在「自己试译」草稿区试写 → 展开对照**得分点黄色高亮**参考译文与**翻译技巧解析**（无主句处理、长定语后置、四字格意译等）。
+### 3. 全新！六级听力高频场景短语与精听跟读模块
+- **10 篇真题级精听演练**：涵盖 `长对话`、`听力篇章`、`讲座/讲话` 三大六级听力题型（校园学术、职场商务、科技前沿、社会民生、环境健康、新闻播报 6 大场景）。
+- **沉浸式精听播放器**：支持 `0.75x / 1.0x / 1.15x` 三档语速、**跟读句间 2.2s 自动停顿**、**盲听隐藏原文**、**听写关键词挖空核对**、逐句高亮点击复读，并附带每篇 4 选 1 真题听力选择题与考点解析。
+- **60 条听力高频短语与陷阱库**：内置「听音盲测」模式，先听发音再轻触核对中文与同义替换考点。
 
-### 4. 热点押题作文（10 篇高分范文 + 30 条万能模板）
-- **10 大押题方向**：AI 与大学生自主思考、短视频时代的深度阅读、终身学习、弥合银发数字鸿沟、传统文化创新表达、校园低碳生活、团队协作与个人能力、心理韧性、科技与人文素养、实践与书本结合。
-- **高效背诵工具栏**：
-  - **审题与三段提纲**：附带全英文真题 Directions、破题思路与结构拆解；
-  - **高分亮点高亮**：一键标出阅卷加分词伙；
-  - **挖空背诵模式**：自动将范文中的核心加分词伙转为交互式填空，点击逐个核对；
-  - **逐句双语对照 & 段落朗读**：支持全文或单段英文语音跟读；
-  - **30 条万能模板**：覆盖开头破题、展开论证、举例数据、让步辩证、结尾升华，`[槽位]` 高亮标出，一键复制。
+### 4. 常考翻译短句 & 30 分钟完整段落计时模拟
+- **100 条高频热词短语**：涵盖改革开放、高质量发展、新质生产力、乡村振兴、非物质文化遗产、春节申遗、双碳目标、银发经济等核心主题，支持「遮盖英文自测」。
+- **24 句真题整句精练**：支持核心词提示、自译草稿区、采分点黄色高亮与翻译技巧点拨。
+- **8 篇 30 分钟全真段落翻译模拟考场**：每篇 160–210 汉字真题体量，点击作答自动启动 **30:00 倒计时**与实时英文词数统计；交卷后展示完整范译、逐句采分点高亮、段落语法重构策略与 **15 分制自评核对表**（自动保存历史成绩与草稿）。
 
-### 5. 离线语音、护眼与数据安全
-- **双端离线英文朗读**：安卓 APK 内置 `@capacitor-community/text-to-speech` 直接调用手机原生离线 TTS 引擎（已适配 Android 11+ `TTS_SERVICE` 查询声明），支持英式/美式口音与 `0.75x / 1.0x / 1.15x` 三档语速；浏览器端自动回退 Web Speech API。
-- **夜间护眼模式**：宿舍关灯刷词更柔和，状态本地持久化。
-- **100% 本地隐私 & JSON 备份**：无需账号、不上传任何数据，支持在设置中一键导出/导入 JSON 学习进度文件，换机不丢记录。
+### 5. 热点押题作文（12 篇高分范文 + 30 条万能模板）
+- 覆盖 AI 与独立思考、短视频与深度阅读、终身学习、银发数字鸿沟、传统文化创新、低碳校园、团队协作、心理韧性、科技与人文、知行合一、理性消费、跨文化交流 **12 大押题方向**。
+- 支持审题与三段提纲、高分高亮、交互式**挖空背诵模式**、逐句译文与段落跟读；30 条万能模板支持 `[槽位]` 标注与一键复制。
+
+### 6. Apple 级设计打磨 & 100% 离线隐私安全
+- **精致深浅双色系统**：浅色采用 iOS 分组灰白层次（`#F2F2F7` / `#FFFFFF`），深色采用纯黑 OLED 护眼界面（`#000000` / `#1C1C1E`），顶栏与底栏均采用毛玻璃半透明材质。
+- **离线原生 TTS + JSON 备份**：安卓 APK 调用原生系统离线英文 TTS（适配 Android 11+ `TTS_SERVICE` 声明），浏览器回退 Web Speech API；支持一键导出/导入 JSON 进度与自定义词库备份。
 
 ---
 
-## 📊 内置离线题库一览
+## 📊 内置离线题库规模
 
-| 模块 | 内容规模 | 典型覆盖主题 | 互动学习模式 |
-| :--- | :---: | :--- | :--- |
-| **高频考试词汇** | **120 词** | 高频动词、学术形容词、社经、科技、文教、逻辑 | 艾宾浩斯闪卡 / 生词本 / 检索 / 10 词测验 |
-| **常考翻译热词** | **72 条** | 改革开放、高质量发展、新质生产力、非遗、双碳 | 主题筛选 / 遮盖自测 / TTS 朗读 / 收藏 |
-| **真题整句翻译** | **24 句** | 政经、科技、文化、生态、民生五大高频真题题材 | 核心词提示 / 手写草稿 / 得分点高亮 / 技巧 |
-| **热点押题范文** | **10 篇** | 观点思辨、现象剖析、问题解决、名言哲理、文化 | 三段提纲 / 高分高亮 / **挖空背诵** / 逐句译文 |
-| **万能高分模板** | **30 条** | 开头、论证、举例、让步辩证、结尾升华 | `[槽位]` 标注 / 一键复制 / 朗读 / 收藏 |
+| 模块 | v1.0 规模 | **v2.0 现有规模** | 核心互动体验 |
+| :--- | :---: | :---: | :--- |
+| **高频考试词汇** | 120 词 | **520 词 + 无限自定义导入** | 左右滑动闪卡 / 艾宾浩斯 / 分页检索 / 10 词测验 |
+| **听力精听与短语** | — | **60 短语 + 10 篇精听脚本** | 句间停顿跟读 / 盲听 / 听写挖空 / 真题选择题 |
+| **常考翻译热词 & 单句** | 72 + 24 | **100 热词 + 24 精译单句** | 遮盖自测 / 核心词提示 / 得分点高亮 |
+| **段落翻译计时模拟** | — | **8 篇（30 分钟考场模式）** | 倒计时 / 实时字数 / 逐句精讲 / 15 分制自评 |
+| **押题作文 & 模板** | 10 + 30 | **12 篇范文 + 30 条模板** | 审题提纲 / 挖空背诵 / 逐句对照 / 一键复制 |
 
 ---
 
 ## 📥 下载与安装使用
 
-### 方式一：直接下载安卓安装包 APK（推荐，开箱即用）
+### 方式一：直接下载正式签名版安卓 APK（推荐，开箱即用）
 
-1. 前往本仓库右侧 [**Releases 最新版本页**](https://github.com/shang-pixel/cet6-master/releases/latest) 下载 `CET6-Master-v1.0.apk`（约 4.1 MB）。
-2. 将 APK 传至安卓手机点击安装（首次安装第三方 APK 时，在系统弹窗中允许「安装未知应用」即可）。
-3. **语音朗读提示**：若手机未预装英文离线语音包，可在手机 `系统设置 → 辅助功能 / 语言与输入法 → 文字转语音 (TTS)` 中选择或下载任意英文语音引擎。
+1. 前往 [**Releases 最新版本页**](https://github.com/shang-pixel/cet6-master/releases/latest) 下载 **`CET6-Master-v2.0.0-release.apk`**（约 3.34 MB，已通过 V1/V2 正式签名校验）。
+2. 将 APK 传至安卓手机点击安装即可（首次安装请允许系统「安装未知应用」权限）。
+3. **离线语音提示**：若手机未预装英文离线语音包，可在手机 `设置 → 辅助功能 / 语言与输入法 → 文字转语音 (TTS)` 中选择任意英文引擎。
 
-### 方式二：手机浏览器免安装体验（PWA 离线可用）
+### 方式二：手机浏览器 PWA 免安装离线体验
 
-本项目已配置完整的 `manifest.webmanifest` 与离线 Service Worker：
-1. 在电脑端执行 `npm run build && npm run preview`。
-2. 手机与电脑连接同一 Wi-Fi，用安卓 Chrome / Edge 打开终端显示的局域网地址（如 `http://192.168.x.x:4173`）。
-3. 点击浏览器右上角菜单 → **「添加到主屏幕 / 安装应用」**，即可生成桌面图标并完全断网离线使用。
+```bash
+npm install
+npm run build
+npm run preview
+```
+
+用安卓手机（同一 Wi-Fi）打开局域网地址（如 `http://192.168.x.x:4173`），点击浏览器菜单 **「添加到主屏幕 / 安装应用」**，即可生成桌面图标并完全断网离线使用（`sw.js` 采用导航 Network-First + 静态资源 Cache-First 策略）。
 
 ---
 
@@ -139,12 +138,12 @@
 
 ```mermaid
 flowchart LR
-  UI["React 19 + Tailwind CSS v4<br/>移动端四标签界面 & 夜间模式"] --> CTX["AppContext 状态中心"]
-  CTX --> SRS["简化艾宾浩斯复习引擎<br/>& localStorage JSON 持久化"]
-  CTX --> DATA["纯离线强类型题库<br/>词汇 / 翻译 / 押题作文"]
-  CTX --> TTS["统一语音抽象层 tts.ts"]
-  TTS -->|"Android 原生环境"| CAP["Capacitor 8 +<br/>Native Android TextToSpeech"]
-  TTS -->|"浏览器 / PWA 环境"| WEB["Web Speech API +<br/>Service Worker 离线缓存"]
+  UI["React 19 + Tailwind CSS v4<br/>Apple HIG 五标签界面 · OLED 深色"] --> CTX["AppContext 状态中心"]
+  CTX --> SRS["艾宾浩斯引擎 + 自定义词表解析<br/>localStorage JSON 持久化"]
+  CTX --> DATA["按需分包离线题库<br/>520 词 / 听力 / 翻译 / 段落模拟 / 写作"]
+  CTX --> TTS["双端语音引擎 tts.ts<br/>单句朗读 & 句间停顿跟读序列"]
+  TTS -->|"Android APK"| CAP["Capacitor 8 +<br/>Native Android TextToSpeech"]
+  TTS -->|"浏览器 / PWA"| WEB["Web Speech API +<br/>Network-First Service Worker"]
 ```
 
 <details>
@@ -153,110 +152,105 @@ flowchart LR
 ```text
 cet6-master/
 ├── .github/
-│   ├── ISSUE_TEMPLATE/             # Bug 反馈与题库补充模板
+│   ├── ISSUE_TEMPLATE/               # Bug 反馈与题库补充模板
 │   └── workflows/
-│       └── build-android-apk.yml   # GitHub Actions 自动编译与 Tag 发版 APK
-├── android/                        # Capacitor 原生 Android Studio / Gradle 工程
-│   └── app/src/main/
-│       ├── AndroidManifest.xml     # 已含 Android 11+ TTS_SERVICE <queries>
-│       └── res/                    # 自定义自适应桌面图标与资源
-├── docs/screenshots/               # README 实机界面截图
-├── public/
-│   ├── icon.svg                    # 应用矢量图标
-│   ├── manifest.webmanifest        # PWA 应用清单
-│   └── sw.js                       # 浏览器端离线缓存 Service Worker
+│       └── build-android-apk.yml     # CI 自动构建与 Tag 发版 APK 流水线
+├── android/                          # Capacitor 8 原生 Android Gradle 工程
+│   └── app/
+│       ├── build.gradle              # 支持 keystore.properties / CI 环境变量正式签名
+│       └── src/main/
+│           ├── AndroidManifest.xml   # 已声明 Android 11+ TTS_SERVICE <queries>
+│           └── res/                  # 自定义书本+学士帽自适应桌面图标
+├── docs/screenshots/                 # v2.0 实机界面截图（浅色 & OLED 深色）
+├── public/                           # 图标、PWA 清单与 v2 离线 Service Worker
 ├── src/
 │   ├── components/
-│   │   ├── HomeView.tsx            # 今日备考看板
-│   │   ├── VocabView.tsx           # 记忆卡片 / 高频词表 / 选义测验
-│   │   ├── TranslationView.tsx     # 翻译热词遮盖自测 / 整句自测工作台
-│   │   ├── EssayView.tsx           # 押题范文阅读器 / 挖空背诵 / 万能模板
-│   │   ├── SettingsModal.tsx       # 语音、夜间模式、考试日期与备份设置
-│   │   └── SpeakButton.tsx         # 统一语音朗读按钮组件
-│   ├── context/AppContext.tsx      # 全局状态管理与本地持久化
-│   ├── data/                       # 内置离线题库（词汇 / 翻译 / 作文）
-│   ├── utils/
-│   │   ├── storage.ts              # 艾宾浩斯排期、打卡统计与备份工具
-│   │   └── tts.ts                  # Android 原生 / Web 双端 TTS 适配层
-│   ├── App.tsx                     # 移动端主框架与底部导航栏
-│   └── types.ts                    # 全局 TypeScript 数据类型定义
-├── capacitor.config.ts             # Capacitor 应用配置
+│   │   ├── HomeView.tsx              # Apple Health 风格看板 & SVG 打卡圆环
+│   │   ├── VocabView.tsx             # 左右滑动闪卡 / 520+ 词表 / 10 词测验
+│   │   ├── CustomImportModal.tsx     # Apple Sheet 个人词表导入弹窗
+│   │   ├── ListeningView.tsx         # 听力精听跟读 / 盲听 / 听写挖空 / 60 短语
+│   │   ├── TranslationView.tsx       # 100 热词 / 24 单句 / 8 篇 30 分钟段落模拟
+│   │   ├── EssayView.tsx             # 12 篇押题范文挖空背诵 & 30 条模板
+│   │   ├── SettingsModal.tsx         # Apple 分组偏好设置与 JSON 备份
+│   │   └── SpeakButton.tsx           # 统一语音朗读按钮
+│   ├── context/AppContext.tsx        # 全局状态与自定义词库融合层
+│   ├── data/
+│   │   ├── vocabPart1~6.ts           # 520 零重复六级真题核心词库
+│   │   ├── listening.ts              # 60 听力高频短语 + 10 篇精听脚本与选择题
+│   │   ├── translations.ts & Extra   # 100 高频翻译热词 + 24 单句精译
+│   │   ├── paragraphTranslations.ts  # 8 篇 30 分钟完整段落翻译模拟
+│   │   └── essaysPart1~3.ts          # 12 篇高分押题范文 + 30 条模板
+│   └── utils/
+│       ├── storage.ts                # 艾宾浩斯排期、自定义词表解析与进度统计
+│       └── tts.ts                    # 双端语音 & 精听跟读序列播放器
+├── capacitor.config.ts
 ├── package.json
-└── vite.config.ts
+└── vite.config.ts                    # 按模块拆分 manualChunks 加速冷启动
 ```
 
 </details>
 
 ---
 
-## 🛠️ 本地开发与编译 APK
+## 🛠️ 本地开发与正式签名编译
 
 ### 环境要求
-- **Web 开发与预览**：Node.js `>= 20`
-- **本地编译 Android APK**：JDK `21`（如 Eclipse Temurin 21）、Android SDK（API `36` + Build-Tools `36.0.0` + Platform-Tools）
+- **Web 开发**：Node.js `>= 20`
+- **Android 编译**：JDK `21`（如 Eclipse Temurin 21）、Android SDK（API `36` + Build-Tools `36.0.0` + Platform-Tools）
 
-### 1. 克隆并启动本地开发
+### 1. 本地开发 & 同步安卓工程
 
 ```bash
 git clone https://github.com/shang-pixel/cet6-master.git
 cd cet6-master
 npm install
-npm run dev
+npm run dev          # 本地热更新预览
+npm run cap:sync     # 编译前端分包并同步至 android/ 工程
 ```
 
-### 2. 构建生产包并同步至安卓工程
+### 2. 编译正式签名版 Release APK
 
-```bash
-npm run cap:sync
+在 `android/` 目录新建本地签名配置 `keystore.properties`（该文件与 `*.jks` 已加入 `.gitignore`，**切勿提交到仓库**）：
+
+```properties
+storeFile=/path/to/your-release-key.jks
+storePassword=your_store_password
+keyAlias=your_key_alias
+keyPassword=your_key_password
 ```
 
-> 该命令会依次执行 `tsc --noEmit` 类型检查、`vite build` 打包前端资源，并通过 `npx cap sync android` 同步到 `android/` 原生工程。
-
-### 3. 本地编译 Android Debug APK
-
-确保已配置环境变量 `JAVA_HOME`（JDK 21）与 `ANDROID_HOME`（Android SDK 路径），然后运行：
+随后运行 Gradle 编译正式签名包：
 
 ```bash
 # macOS / Linux
-cd android && ./gradlew assembleDebug
+cd android && ./gradlew assembleRelease
 
 # Windows PowerShell
-cd android; .\gradlew.bat assembleDebug
+cd android; .\gradlew.bat assembleRelease
 ```
 
-编译产物位于 `android/app/build/outputs/apk/debug/app-debug.apk`。若已通过 USB 连接开启调试模式的安卓手机，可使用官方 Android CLI 或 ADB 直接安装：
-
-```bash
-android install --apks="android/app/build/outputs/apk/debug/app-debug.apk"
-# 或
-adb install -r android/app/build/outputs/apk/debug/app-debug.apk
-```
-
-### 4. GitHub Actions 云端自动构建与发版
-
-本项目已配置 [.github/workflows/build-android-apk.yml](.github/workflows/build-android-apk.yml)：
-- 每次推送到 `main` 分支：自动在云端编译并上传 APK 构建产物（Actions → Artifacts 可下载）；
-- 推送版本标签（如 `git tag v1.1.0 && git push origin v1.1.0`）：自动编译并创建对应的 **GitHub Release**，附带可直接下载的 `CET6-Master-v1.1.0.apk`。
+产物位于 `android/app/build/outputs/apk/release/app-release.apk`。也可使用 `android install` 或 `adb install -r` 一键推送至 USB 连接的安卓手机。
 
 ---
 
-## 🗺️ 后续规划 (Roadmap)
+## 🗺️ 路线图 (Roadmap)
 
-- [x] 120 高频六级核心词汇 + 艾宾浩斯间隔复习卡片 + 选义测验
-- [x] 72 条高频翻译短语（支持遮盖自测）+ 24 句真题整句互动自测
-- [x] 10 篇热点押题范文（支持高分高亮与挖空背诵）+ 30 条万能模板
-- [x] Capacitor 8 原生安卓打包 + 离线 TTS 朗读 + 夜间模式 + JSON 进度备份
-- [ ] 扩充至 500+ 六级历年真题核心词汇与自定义词表导入
-- [ ] 新增六级听力高频场景短语与精听跟读模块
-- [ ] 新增历年真题完整段落翻译计时模拟模式
-- [ ] 支持发布正式签名版 Release APK
+### 已达成里程碑（v1.0 → v2.0）
+- [x] 120 → **520+ 六级历年真题核心词汇**（零重复）与**自定义词表导入（txt / csv / json）**
+- [x] **六级听力高频场景短语（60 条）与精听跟读/盲听/听写模块（10 篇 + 真题选择题）**
+- [x] **历年真题完整段落翻译 30 分钟计时模拟模式（8 篇 + 逐句精讲 + 15 分制自评）**
+- [x] **正式签名版 Release APK 构建体系**（支持本地 `keystore.properties` 与 CI Secrets）
+- [x] **Apple HIG 视觉交互重构**（折叠毛玻璃顶栏、液态悬浮底栏、SVG 打卡圆环、OLED 深色模式、左右滑动闪卡）
+
+### 下一阶段规划（v2.1+）
+- [ ] 新增六级长篇匹配阅读与选词填空限时训练模块
+- [ ] 支持语音录入自测与跟读波形对比
+- [ ] 导出个人生词本与错题本为可打印 PDF 便携复习卡
 
 ---
 
-## 🤝 参与贡献
+## 🤝 参与贡献 & 📄 开源协议
 
-欢迎通过 Issue 或 Pull Request 补充更多高频词条、翻译热点与押题作文！详情请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。
+欢迎通过 Issue 或 Pull Request 补充更多真题词汇、听力语料与押题作文，详见 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [CHANGELOG.md](CHANGELOG.md)。
 
-## 📄 开源协议
-
-本项目基于 [MIT License](LICENSE) 开源，你可以自由学习、修改、二次开发和分发。如果这个小工具对你的六级备考有帮助，欢迎点一颗 **Star ⭐** 支持！
+本项目基于 [MIT License](LICENSE) 开源。如果它帮你在六级备考中提了分，欢迎点一颗 **Star ⭐** 支持！

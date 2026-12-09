@@ -1,4 +1,5 @@
 import type { TranslationPhrase, TranslationSentence, TranslationTopic } from '../types';
+import { TRANSLATION_PHRASES_EXTRA } from './translationsExtra';
 
 export const TRANSLATION_TOPICS: TranslationTopic[] = [
   '政策与经济',
@@ -93,6 +94,7 @@ export const TRANSLATION_PHRASES: TranslationPhrase[] = [
   { id: 'tp70', zh: '据统计 / 数据显示', en: 'according to official statistics / data indicate that...', topic: '万能句型', freq: 4, note: '引出具体数字时的标准开篇' },
   { id: 'tp71', zh: '已成为……不可或缺的一部分', en: 'have become an indispensable part of...', topic: '万能句型', freq: 5, note: '可替换 important part，瞬间提分' },
   { id: 'tp72', zh: '极大地方便了人们的日常生活', en: 'have greatly facilitated people’s daily lives', topic: '万能句型', freq: 5, note: 'facilitate 一词精准对应“使……便利”' },
+  ...TRANSLATION_PHRASES_EXTRA,
 ];
 
 export const TRANSLATION_SENTENCES: TranslationSentence[] = [

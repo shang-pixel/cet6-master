@@ -5,16 +5,13 @@
   :root {
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
-    --ios-bg: #f2f2f7;
-    --ios-surface: #ffffff;
-    --ios-blue: #007aff;
   }
 
   html,
   body {
     margin: 0;
     padding: 0;
-    background-color: #e5e5ea;
+    background-color: #dce3f0;
     color: #1c1c1e;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -26,7 +23,7 @@
   .dark body,
   html.dark,
   html.dark body {
-    background-color: #000000;
+    background-color: #03050a;
     color: #f2f2f7;
   }
 }
@@ -56,39 +53,194 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Apple-style frosted glass surfaces */
+/* ============================================================================
+   Apple iOS 26 Liquid Glass Material Dressing (deepika-builds/liquid-glass)
+   + Touch-Following 3D Perspective Sheen & Rim Glint
+   ============================================================================ */
+
+/* Calm luminous mesh background behind glass so SVG rim refraction has rich light to bend */
+.lg-canvas {
+  background:
+    radial-gradient(circle at 14% 8%, rgba(56, 139, 253, 0.22) 0%, transparent 46%),
+    radial-gradient(circle at 88% 18%, rgba(129, 140, 248, 0.22) 0%, transparent 48%),
+    radial-gradient(circle at 76% 62%, rgba(52, 199, 89, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 16% 84%, rgba(255, 149, 0, 0.14) 0%, transparent 46%),
+    linear-gradient(180deg, #eef3fb 0%, #f3f5fa 52%, #edf2f9 100%);
+}
+
+.dark .lg-canvas {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(10, 132, 255, 0.26) 0%, transparent 48%),
+    radial-gradient(circle at 86% 22%, rgba(94, 92, 230, 0.24) 0%, transparent 50%),
+    radial-gradient(circle at 78% 68%, rgba(48, 209, 88, 0.13) 0%, transparent 48%),
+    radial-gradient(circle at 18% 88%, rgba(255, 159, 10, 0.14) 0%, transparent 45%),
+    linear-gradient(180deg, #060912 0%, #090d16 52%, #05070d 100%);
+}
+
+/* Frosted collapsing top glass bar */
 .apple-glass {
-  background: rgba(242, 242, 247, 0.82);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background: linear-gradient(180deg, rgba(245, 248, 255, 0.72), rgba(242, 245, 252, 0.56));
+  backdrop-filter: saturate(190%) blur(22px);
+  -webkit-backdrop-filter: saturate(190%) blur(22px);
 }
 
 .dark .apple-glass {
-  background: rgba(12, 12, 14, 0.78);
+  background: linear-gradient(180deg, rgba(10, 14, 24, 0.76), rgba(10, 14, 24, 0.56));
 }
 
-.apple-dock {
-  background: rgba(255, 255, 255, 0.84);
-  backdrop-filter: saturate(200%) blur(24px);
-  -webkit-backdrop-filter: saturate(200%) blur(24px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.09), 0 1px 2px rgba(0, 0, 0, 0.05);
+/* Floating iOS 26 Liquid Glass Pill Dock (paired with SVG liquidGlass() refraction) */
+.lg-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  box-shadow:
+    0 14px 36px rgba(15, 23, 42, 0.14),
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -8px 18px rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.65);
 }
 
-.dark .apple-dock {
-  background: rgba(28, 28, 30, 0.84);
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55), inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+.dark .lg-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(30, 34, 46, 0.56) 0%,
+    rgba(18, 21, 30, 0.68) 100%
+  );
+  box-shadow:
+    0 18px 44px rgba(0, 0, 0, 0.58),
+    inset 0 1px 1px rgba(255, 255, 255, 0.34),
+    inset 0 -8px 20px rgba(255, 255, 255, 0.05),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
 }
 
+/* Standard translucent Liquid Glass Card */
+.lg-card,
 .apple-card {
-  background: #ffffff;
-  border: 0.5px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.035), 0 0.5px 1px rgba(15, 23, 42, 0.03);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.58) 100%
+  );
+  backdrop-filter: saturate(175%) blur(18px);
+  -webkit-backdrop-filter: saturate(175%) blur(18px);
+  box-shadow:
+    0 8px 26px rgba(15, 23, 42, 0.065),
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    inset 0 1.25px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -8px 20px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.58);
 }
 
+.dark .lg-card,
 .dark .apple-card {
-  background: #1c1c1e;
-  border: 0.5px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(
+    155deg,
+    rgba(32, 37, 50, 0.68) 0%,
+    rgba(20, 24, 34, 0.76) 100%
+  );
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.44),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    inset 0 -8px 20px rgba(255, 255, 255, 0.04),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+}
+
+/* Elevated Focal Hero / Flashcard Glass (paired with real SVG liquidGlass() refraction) */
+.lg-card-elevated {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  box-shadow:
+    0 18px 46px rgba(15, 23, 42, 0.11),
+    0 3px 10px rgba(15, 23, 42, 0.05),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 0 -10px 24px rgba(255, 255, 255, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.dark .lg-card-elevated {
+  background: linear-gradient(
+    160deg,
+    rgba(38, 44, 62, 0.52) 0%,
+    rgba(20, 24, 36, 0.66) 100%
+  );
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.58),
+    inset 0 1.2px 1px rgba(255, 255, 255, 0.36),
+    inset 0 -10px 24px rgba(255, 255, 255, 0.06),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Small circular/pill liquid glass buttons */
+.lg-pill {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.5));
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  box-shadow:
+    0 6px 18px rgba(15, 23, 42, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.62);
+}
+
+.dark .lg-pill {
+  background: linear-gradient(180deg, rgba(42, 48, 64, 0.66), rgba(26, 30, 42, 0.72));
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+/* Touch / Pointer-following radial specular spotlight sheen */
+.lg-radial-sheen {
+  background: radial-gradient(
+    260px circle at var(--gx, 50%) var(--gy, 30%),
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(196, 224, 255, 0.26) 28%,
+    rgba(255, 255, 255, 0.06) 52%,
+    transparent 74%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.dark .lg-radial-sheen {
+  background: radial-gradient(
+    260px circle at var(--gx, 50%) var(--gy, 30%),
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(96, 165, 250, 0.2) 32%,
+    rgba(167, 139, 250, 0.08) 54%,
+    transparent 76%
+  );
+  mix-blend-mode: screen;
+}
+
+/* Dynamic 1.5px glowing glass rim that follows the touch point */
+.lg-rim-sheen {
+  padding: 1.5px;
+  background: radial-gradient(
+    200px circle at var(--gx, 50%) var(--gy, 30%),
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(96, 165, 250, 0.55) 35%,
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.dark .lg-rim-sheen {
+  background: radial-gradient(
+    200px circle at var(--gx, 50%) var(--gy, 30%),
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(100, 181, 255, 0.5) 36%,
+    transparent 72%
+  );
 }
 
 @keyframes fadeInSpring {
@@ -103,13 +255,13 @@
 }
 
 .animate-fade-in {
-  animation: fadeInSpring 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeInSpring 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes sheetUp {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(26px);
   }
   to {
     opacity: 1;
@@ -118,5 +270,5 @@
 }
 
 .animate-sheet-up {
-  animation: sheetUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: sheetUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

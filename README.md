@@ -42,19 +42,19 @@
 
 ---
 
-## 📱 v2.0 实机界面预览
+## 📱 实机界面预览（Liquid Glass + 3D 流光）
 
 <table>
   <tr>
     <td align="center" width="25%">
       <img src="docs/screenshots/home.png" alt="今日备考看板" width="205" />
       <br />
-      <sub><b>今日看板 · Apple 风格</b><br />打卡圆环 · Bento 统计 · 毛玻璃底栏</sub>
+      <sub><b>今日看板 · Liquid Glass</b><br />SVG 边缘折射底栏 · 打卡圆环</sub>
     </td>
     <td align="center" width="25%">
-      <img src="docs/screenshots/vocab-dark.png" alt="OLED 夜间词库闪卡" width="205" />
+      <img src="docs/screenshots/vocab-dark.png" alt="深色模式 3D 流光闪卡" width="205" />
       <br />
-      <sub><b>520+ 词库 · OLED 深色模式</b><br />左右滑动切卡 · 艾宾浩斯 · 自定义导入</sub>
+      <sub><b>3D 透视倾斜 + 径向反射流光</b><br />Spring 物理回正 · 520+ 词库</sub>
     </td>
     <td align="center" width="25%">
       <img src="docs/screenshots/listening.png" alt="六级精听跟读与听写" width="205" />
@@ -96,8 +96,10 @@
 - 覆盖 AI 与独立思考、短视频与深度阅读、终身学习、银发数字鸿沟、传统文化创新、低碳校园、团队协作、心理韧性、科技与人文、知行合一、理性消费、跨文化交流 **12 大押题方向**。
 - 支持审题与三段提纲、高分高亮、交互式**挖空背诵模式**、逐句译文与段落跟读；30 条万能模板支持 `[槽位]` 标注与一键复制。
 
-### 6. Apple 级设计打磨 & 100% 离线隐私安全
-- **精致深浅双色系统**：浅色采用 iOS 分组灰白层次（`#F2F2F7` / `#FFFFFF`），深色采用纯黑 OLED 护眼界面（`#000000` / `#1C1C1E`），顶栏与底栏均采用毛玻璃半透明材质。
+### 6. Apple iOS 26 液态玻璃 + 3D 物理交互 & 100% 离线安全
+- **真实 SVG 边缘折射液态玻璃**：集成零依赖 [liquid-glass](https://github.com/deepika-builds/liquid-glass)（`sRGB` 位移贴图 + RGB 棱镜色散），在 Chromium / Android WebView 下呈现真实边缘折射，Safari/Firefox 自动降级高清毛玻璃。
+- **3D 透视倾斜 + 径向反射流光 + Spring 阻尼回正**：基于自研二阶欠阻尼弹簧物理引擎（`LiquidGlassCard`），卡片随手指/光标实时 3D 透视倾斜、表面镜面高光与 1.5px 玻璃光边同步追踪，松手带自然弹性阻尼回正，静止后自动释放 `rAF` 零后台耗电。
+- **精致深浅双色系统**：搭配环境柔光背景层，浅色通透轻盈、深色静谧护眼。
 - **离线原生 TTS + JSON 备份**：安卓 APK 调用原生系统离线英文 TTS（适配 Android 11+ `TTS_SERVICE` 声明），浏览器回退 Web Speech API；支持一键导出/导入 JSON 进度与自定义词库备份。
 
 ---
@@ -118,7 +120,7 @@
 
 ### 方式一：直接下载正式签名版安卓 APK（推荐，开箱即用）
 
-1. 前往 [**Releases 最新版本页**](https://github.com/shang-pixel/cet6-master/releases/latest) 下载 **`CET6-Master-v2.0.0-release.apk`**（约 3.34 MB，已通过 V1/V2 正式签名校验）。
+1. 前往 [**Releases 最新版本页**](https://github.com/shang-pixel/cet6-master/releases/latest) 下载 **`CET6-Master-v2.1.0-release.apk`**（约 3.35 MB，已通过 V1/V2 正式签名校验）。
 2. 将 APK 传至安卓手机点击安装即可（首次安装请允许系统「安装未知应用」权限）。
 3. **离线语音提示**：若手机未预装英文离线语音包，可在手机 `设置 → 辅助功能 / 语言与输入法 → 文字转语音 (TTS)` 中选择任意英文引擎。
 

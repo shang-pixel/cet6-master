@@ -248,7 +248,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ open, onClose }) =
           {/* Data & About */}
           <div>
             <p className="px-3 mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              离线数据备份 · v2.0.0（总词库 {allVocab.length} 词）
+              离线数据备份 · v2.1.0（总词库 {allVocab.length} 词）
             </p>
             <section className="apple-card rounded-[20px] p-4 space-y-3">
               <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">

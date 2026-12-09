@@ -25,6 +25,7 @@ import {
   getTodayKey,
 } from '../utils/storage';
 import { SpeakButton } from './SpeakButton';
+import { LiquidGlassCard } from './LiquidGlassCard';
 import type { TabId } from '../types';
 
 interface HomeViewProps {
@@ -92,8 +93,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
 
   return (
     <div className="space-y-4 pb-6 animate-fade-in">
-      {/* Apple Fitness / Health Inspired Activity Hero Card */}
-      <div className="apple-card relative overflow-hidden rounded-[26px] p-5">
+      {/* Apple Fitness / Health Inspired Liquid Glass 3D Activity Hero Card */}
+      <LiquidGlassCard
+        refract
+        variant="elevated"
+        maxTilt={7}
+        glassOptions={{ scale: -76, chroma: 5, blur: 8, border: 0.08 }}
+        className="rounded-[28px] p-5"
+      >
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
@@ -171,14 +178,16 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             </div>
           </div>
         </div>
-      </div>
+      </LiquidGlassCard>
 
-      {/* Apple Health 2x2 Bento Summary Grid */}
+      {/* Apple Health 2x2 Liquid Glass Bento Summary Grid */}
       <div className="grid grid-cols-2 gap-2.5">
-        <button
-          type="button"
+        <LiquidGlassCard
+          maxTilt={9}
+          role="button"
+          tabIndex={0}
           onClick={() => onNavigate('vocab', 'list')}
-          className="apple-card rounded-[20px] p-3.5 text-left transition-transform active:scale-[0.98]"
+          className="rounded-[22px] p-3.5 text-left cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#007AFF]/12 text-[#007AFF] dark:text-[#64B5FF]">
@@ -192,12 +201,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             {vocabStats.mastered}
           </p>
           <p className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">已掌握高频词</p>
-        </button>
+        </LiquidGlassCard>
 
-        <button
-          type="button"
+        <LiquidGlassCard
+          maxTilt={9}
+          role="button"
+          tabIndex={0}
           onClick={() => onNavigate('listening')}
-          className="apple-card rounded-[20px] p-3.5 text-left transition-transform active:scale-[0.98]"
+          className="rounded-[22px] p-3.5 text-left cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#5856D6]/12 text-[#5856D6] dark:text-[#8E8DFF]">
@@ -211,12 +222,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             {store.completedListeningIds.length}
           </p>
           <p className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">精听跟读打卡</p>
-        </button>
+        </LiquidGlassCard>
 
-        <button
-          type="button"
+        <LiquidGlassCard
+          maxTilt={9}
+          role="button"
+          tabIndex={0}
           onClick={() => onNavigate('translation', 'paragraphs')}
-          className="apple-card rounded-[20px] p-3.5 text-left transition-transform active:scale-[0.98]"
+          className="rounded-[22px] p-3.5 text-left cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FF9500]/12 text-[#FF9500]">
@@ -230,12 +243,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             {completedTransUnits}
           </p>
           <p className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">翻译精练与模拟</p>
-        </button>
+        </LiquidGlassCard>
 
-        <button
-          type="button"
+        <LiquidGlassCard
+          maxTilt={9}
+          role="button"
+          tabIndex={0}
           onClick={() => onNavigate('essay', 'essays')}
-          className="apple-card rounded-[20px] p-3.5 text-left transition-transform active:scale-[0.98]"
+          className="rounded-[22px] p-3.5 text-left cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#34C759]/12 text-[#34C759]">
@@ -249,7 +264,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             {store.practicedEssays.length}
           </p>
           <p className="text-[11.5px] font-medium text-slate-500 dark:text-slate-400">已精读押题文</p>
-        </button>
+        </LiquidGlassCard>
       </div>
 
       {/* Quick Shortcuts Strip */}
@@ -258,74 +273,91 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
           高频冲刺入口
         </p>
         <div className="grid grid-cols-2 gap-2.5">
-          <button
-            type="button"
+          <LiquidGlassCard
+            maxTilt={8}
+            role="button"
+            tabIndex={0}
             onClick={() => onNavigate('translation', 'paragraphs')}
-            className="apple-card flex items-center gap-2.5 rounded-[18px] p-3 text-left active:scale-[0.98]"
+            className="rounded-[20px] p-3 text-left cursor-pointer"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FF9500]/12 text-[#FF9500]">
-              <Timer className="h-4 w-4" />
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FF9500]/12 text-[#FF9500]">
+                <Timer className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold truncate">30分钟段落模拟</p>
+                <p className="text-[10.5px] text-slate-400 truncate">8 篇真题级自评</p>
+              </div>
             </div>
-            <div className="min-w-0">
-              <p className="text-xs font-bold truncate">30分钟段落模拟</p>
-              <p className="text-[10.5px] text-slate-400 truncate">8 篇真题级自评</p>
-            </div>
-          </button>
+          </LiquidGlassCard>
 
-          <button
-            type="button"
+          <LiquidGlassCard
+            maxTilt={8}
+            role="button"
+            tabIndex={0}
             onClick={() => onNavigate('vocab', 'import')}
-            className="apple-card flex items-center gap-2.5 rounded-[18px] p-3 text-left active:scale-[0.98]"
+            className="rounded-[20px] p-3 text-left cursor-pointer"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#5856D6]/12 text-[#5856D6] dark:text-[#8E8DFF]">
-              <Plus className="h-4 w-4" />
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#5856D6]/12 text-[#5856D6] dark:text-[#8E8DFF]">
+                <Plus className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold truncate">导入个人词表</p>
+                <p className="text-[10.5px] text-slate-400 truncate">
+                  已导入 {store.customVocab.length} 词
+                </p>
+              </div>
             </div>
-            <div className="min-w-0">
-              <p className="text-xs font-bold truncate">导入个人词表</p>
-              <p className="text-[10.5px] text-slate-400 truncate">
-                已导入 {store.customVocab.length} 词
-              </p>
-            </div>
-          </button>
+          </LiquidGlassCard>
 
-          <button
-            type="button"
+          <LiquidGlassCard
+            maxTilt={8}
+            role="button"
+            tabIndex={0}
             onClick={() => onNavigate('vocab', 'starred')}
-            className="apple-card flex items-center gap-2.5 rounded-[18px] p-3 text-left active:scale-[0.98]"
+            className="rounded-[20px] p-3 text-left cursor-pointer"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#007AFF]/12 text-[#007AFF] dark:text-[#64B5FF]">
-              <Bookmark className="h-4 w-4" />
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#007AFF]/12 text-[#007AFF] dark:text-[#64B5FF]">
+                <Bookmark className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold truncate">生词本速刷</p>
+                <p className="text-[10.5px] text-slate-400 truncate">
+                  {vocabStats.starred} 收藏 · {vocabStats.learning} 巩固
+                </p>
+              </div>
             </div>
-            <div className="min-w-0">
-              <p className="text-xs font-bold truncate">生词本速刷</p>
-              <p className="text-[10.5px] text-slate-400 truncate">
-                {vocabStats.starred} 收藏 · {vocabStats.learning} 巩固
-              </p>
-            </div>
-          </button>
+          </LiquidGlassCard>
 
-          <button
-            type="button"
+          <LiquidGlassCard
+            maxTilt={8}
+            role="button"
+            tabIndex={0}
             onClick={() => onNavigate('listening')}
-            className="apple-card flex items-center gap-2.5 rounded-[18px] p-3 text-left active:scale-[0.98]"
+            className="rounded-[20px] p-3 text-left cursor-pointer"
           >
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#34C759]/12 text-[#34C759]">
-              <Headphones className="h-4 w-4" />
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#34C759]/12 text-[#34C759]">
+                <Headphones className="h-4 w-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold truncate">听力精听跟读</p>
+                <p className="text-[10.5px] text-slate-400 truncate">盲听 + 听写挖空</p>
+              </div>
             </div>
-            <div className="min-w-0">
-              <p className="text-xs font-bold truncate">听力精听跟读</p>
-              <p className="text-[10.5px] text-slate-400 truncate">盲听 + 听写挖空</p>
-            </div>
-          </button>
+          </LiquidGlassCard>
         </div>
       </div>
 
-      {/* Daily Curated Spotlights (Grouped Apple Card) */}
+      {/* Daily Curated Spotlights (Liquid Glass Grouped Card) */}
       <div>
         <p className="px-2 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
           今日精选速记
         </p>
-        <div className="apple-card rounded-[22px] divide-y divide-black/[0.06] dark:divide-white/[0.07]">
+        <LiquidGlassCard maxTilt={4.5} className="rounded-[24px]">
+          <div className="divide-y divide-black/[0.06] dark:divide-white/[0.07]">
           {/* Translation phrase */}
           <div className="p-4 flex items-center justify-between gap-3">
             <div className="min-w-0">
@@ -384,11 +416,12 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
               </button>
             </div>
           </div>
-        </div>
+          </div>
+        </LiquidGlassCard>
       </div>
 
       {/* 7-Day Activity Bar Chart */}
-      <section className="apple-card rounded-[22px] p-4">
+      <LiquidGlassCard maxTilt={4.5} className="rounded-[24px] p-4">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-xs font-bold">近 7 天学习活跃度</h3>
           <span className="text-[11px] text-slate-400">词汇 · 听力 · 翻译 · 写作</span>
@@ -427,7 +460,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             );
           })}
         </div>
-      </section>
+      </LiquidGlassCard>
     </div>
   );
 };

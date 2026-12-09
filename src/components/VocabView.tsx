@@ -19,6 +19,7 @@ import { VOCAB_CATEGORIES } from '../data/vocab';
 import { buildStudyQueue, type ReviewRating } from '../utils/storage';
 import { SpeakButton } from './SpeakButton';
 import { CustomImportModal } from './CustomImportModal';
+import { LiquidGlassCard } from './LiquidGlassCard';
 import type { VocabCategory, VocabItem } from '../types';
 
 type VocabSubTab = 'flashcard' | 'list' | 'quiz';
@@ -359,16 +360,17 @@ export const VocabView: React.FC<VocabViewProps> = ({ initialSubTab }) => {
                   </div>
                 )}
 
-                <div
+                <LiquidGlassCard
+                  refract
+                  variant="elevated"
+                  maxTilt={8.5}
+                  externalOffsetX={dragX}
+                  glassOptions={{ scale: -82, chroma: 5, blur: 8, border: 0.08 }}
                   onTouchStart={onCardTouchStart}
                   onTouchMove={onCardTouchMove}
                   onTouchEnd={onCardTouchEnd}
                   onClick={() => !revealed && setRevealed(true)}
-                  style={{
-                    transform: `translateX(${dragX}px) rotate(${dragX * 0.04}deg)`,
-                    transition: dragX === 0 ? 'transform 0.25s cubic-bezier(0.22,1,0.36,1)' : 'none',
-                  }}
-                  className="apple-card rounded-[26px] p-5 select-none"
+                  className="rounded-[28px] p-5 select-none"
                 >
                   {/* Meta row */}
                   <div className="flex items-center justify-between gap-2">
@@ -483,7 +485,7 @@ export const VocabView: React.FC<VocabViewProps> = ({ initialSubTab }) => {
                       </div>
                     </div>
                   )}
-                </div>
+                </LiquidGlassCard>
               </div>
 
               {/* Action Buttons */}
@@ -759,7 +761,13 @@ export const VocabView: React.FC<VocabViewProps> = ({ initialSubTab }) => {
               const current = quizItems[quizIndex];
               if (!current) return null;
               return (
-                <div className="apple-card rounded-[26px] p-5 space-y-5">
+                <LiquidGlassCard
+                  refract
+                  variant="elevated"
+                  maxTilt={5.5}
+                  glassOptions={{ scale: -72, chroma: 4, blur: 9, border: 0.08 }}
+                  className="rounded-[28px] p-5 space-y-5"
+                >
                   <div className="flex items-center justify-between text-xs text-slate-400 tabular-nums">
                     <span>
                       第 <strong className="text-[#007AFF] dark:text-[#64B5FF]">{quizIndex + 1}</strong> /{' '}
@@ -831,7 +839,7 @@ export const VocabView: React.FC<VocabViewProps> = ({ initialSubTab }) => {
                       </button>
                     </div>
                   )}
-                </div>
+                </LiquidGlassCard>
               );
             })()
           )}

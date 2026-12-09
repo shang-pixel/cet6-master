@@ -19,6 +19,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { LISTENING_PASSAGES, LISTENING_PHRASES, LISTENING_SCENARIOS } from '../data/listening';
 import { SpeakButton } from './SpeakButton';
+import { LiquidGlassCard } from './LiquidGlassCard';
 import type { ListeningPassage, ListeningScenario } from '../types';
 
 type ListeningSubTab = 'passages' | 'phrases';
@@ -163,8 +164,14 @@ export const ListeningView: React.FC = () => {
           </span>
         </div>
 
-        {/* Apple Podcasts-style Player Card */}
-        <div className="apple-card rounded-[24px] p-5 space-y-4">
+        {/* Apple Podcasts-style Liquid Glass Player Card */}
+        <LiquidGlassCard
+          refract
+          variant="elevated"
+          maxTilt={6.5}
+          glassOptions={{ scale: -78, chroma: 5, blur: 8, border: 0.08 }}
+          className="rounded-[26px] p-5 space-y-4"
+        >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 className="text-[18px] font-bold leading-snug tracking-tight">
@@ -291,7 +298,7 @@ export const ListeningView: React.FC = () => {
               </button>
             )}
           </div>
-        </div>
+        </LiquidGlassCard>
 
         {/* Synced Interactive Transcript */}
         {hideScript ? (
@@ -353,7 +360,7 @@ export const ListeningView: React.FC = () => {
         )}
 
         {/* CET-6 Listening Comprehension Question */}
-        <div className="apple-card rounded-[24px] p-5 space-y-3.5">
+        <LiquidGlassCard maxTilt={4.5} className="rounded-[24px] p-5 space-y-3.5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-[#007AFF] dark:text-[#64B5FF]">
               真题听力理解自测
@@ -415,7 +422,7 @@ export const ListeningView: React.FC = () => {
               {activePassage.question.explanation}
             </div>
           )}
-        </div>
+        </LiquidGlassCard>
 
         {/* Complete Button */}
         <button
@@ -493,10 +500,13 @@ export const ListeningView: React.FC = () => {
           {filteredPassages.map((p, idx) => {
             const done = store.completedListeningIds.includes(p.id);
             return (
-              <div
+              <LiquidGlassCard
                 key={p.id}
+                maxTilt={7}
+                role="button"
+                tabIndex={0}
                 onClick={() => openPassage(p.id)}
-                className="apple-card rounded-[22px] p-4 cursor-pointer transition-transform active:scale-[0.985]"
+                className="rounded-[24px] p-4 cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0 flex-1 space-y-1.5">
@@ -527,7 +537,7 @@ export const ListeningView: React.FC = () => {
                 <p className="mt-2.5 text-[11px] text-slate-400">
                   {p.lines.length} 句精听脚本 · 含跟读停顿 + 听写挖空 + 真题选择题
                 </p>
-              </div>
+              </LiquidGlassCard>
             );
           })}
         </div>

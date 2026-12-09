@@ -20,6 +20,7 @@ import {
   TEMPLATE_CATEGORIES,
 } from '../data/essays';
 import { SpeakButton } from './SpeakButton';
+import { LiquidGlassCard } from './LiquidGlassCard';
 import type { EssayGenre, PredictedEssay, TemplateCategory } from '../types';
 
 type EssaySubTab = 'essays' | 'templates';
@@ -213,7 +214,13 @@ export const EssayView: React.FC<EssayViewProps> = ({ initialSubTab }) => {
           </div>
         </div>
 
-        <div className="apple-card rounded-[24px] p-5 space-y-2">
+        <LiquidGlassCard
+          refract
+          variant="elevated"
+          maxTilt={7}
+          glassOptions={{ scale: -74, chroma: 5, blur: 8, border: 0.08 }}
+          className="rounded-[26px] p-5 space-y-2"
+        >
           <div className="flex items-center gap-2">
             <span className="rounded-lg bg-[#007AFF]/10 px-2 py-0.5 text-[11px] font-bold text-[#007AFF] dark:text-[#64B5FF]">
               {activeEssay.genre}
@@ -226,7 +233,7 @@ export const EssayView: React.FC<EssayViewProps> = ({ initialSubTab }) => {
             {activeEssay.titleCn}
           </h2>
           <p className="font-editorial text-sm italic text-slate-400">{activeEssay.title}</p>
-        </div>
+        </LiquidGlassCard>
 
         <div className="apple-card rounded-[20px] overflow-hidden">
           <button
@@ -326,7 +333,7 @@ export const EssayView: React.FC<EssayViewProps> = ({ initialSubTab }) => {
           {activeEssay.paragraphs.map((para, pIdx) => {
             const paraText = para.sentences.map((s) => s.en).join(' ');
             return (
-              <div key={pIdx} className="apple-card rounded-[24px] p-4 space-y-3">
+              <LiquidGlassCard key={pIdx} maxTilt={3.5} className="rounded-[24px] p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-bold text-[#007AFF] dark:text-[#64B5FF]">
                     {para.role}
@@ -353,7 +360,7 @@ export const EssayView: React.FC<EssayViewProps> = ({ initialSubTab }) => {
                     </div>
                   ))}
                 </div>
-              </div>
+              </LiquidGlassCard>
             );
           })}
         </div>
@@ -449,14 +456,17 @@ export const EssayView: React.FC<EssayViewProps> = ({ initialSubTab }) => {
               const practiced = store.practicedEssays.includes(essay.id);
               const starred = store.starredEssays.includes(essay.id);
               return (
-                <div
+                <LiquidGlassCard
                   key={essay.id}
+                  maxTilt={7}
+                  role="button"
+                  tabIndex={0}
                   onClick={() => {
                     setSelectedEssayId(essay.id);
                     setClozeMode(false);
                     setRevealedBlanks({});
                   }}
-                  className="apple-card rounded-[22px] p-4 cursor-pointer transition-transform active:scale-[0.985]"
+                  className="rounded-[24px] p-4 cursor-pointer"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-1.5 flex-wrap">
@@ -506,7 +516,7 @@ export const EssayView: React.FC<EssayViewProps> = ({ initialSubTab }) => {
                       </span>
                     ))}
                   </div>
-                </div>
+                </LiquidGlassCard>
               );
             })}
           </div>

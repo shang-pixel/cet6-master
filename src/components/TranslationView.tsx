@@ -25,6 +25,7 @@ import {
 } from '../data/translations';
 import { PARAGRAPH_TRANSLATIONS } from '../data/paragraphTranslations';
 import { SpeakButton } from './SpeakButton';
+import { LiquidGlassCard } from './LiquidGlassCard';
 import type { ParagraphTranslation, TranslationTopic } from '../types';
 
 type TransSubTab = 'phrases' | 'sentences' | 'paragraphs';
@@ -251,7 +252,13 @@ export const TranslationView: React.FC<TranslationViewProps> = ({ initialSubTab 
         </div>
 
         {/* Exam Prompt Card */}
-        <div className="apple-card rounded-[24px] p-5 space-y-3">
+        <LiquidGlassCard
+          refract
+          variant="elevated"
+          maxTilt={5.5}
+          glassOptions={{ scale: -74, chroma: 5, blur: 8, border: 0.08 }}
+          className="rounded-[26px] p-5 space-y-3"
+        >
           <div className="flex items-center justify-between gap-2">
             <span className="rounded-lg bg-[#007AFF]/10 px-2 py-0.5 text-[11px] font-bold text-[#007AFF] dark:text-[#64B5FF]">
               {activeParagraph.yearTag}
@@ -264,7 +271,7 @@ export const TranslationView: React.FC<TranslationViewProps> = ({ initialSubTab 
           <p className="text-[15px] leading-[1.82] text-[#1C1C1E] dark:text-[#F2F2F7] rounded-2xl bg-black/[0.025] dark:bg-white/[0.04] p-4">
             {activeParagraph.zh}
           </p>
-        </div>
+        </LiquidGlassCard>
 
         {/* Distraction-free Translation Editor */}
         <div className="apple-card rounded-[24px] p-4 space-y-3">
@@ -591,7 +598,13 @@ export const TranslationView: React.FC<TranslationViewProps> = ({ initialSubTab 
             </div>
           ) : (
             <>
-              <div className="apple-card rounded-[24px] p-5 space-y-4">
+              <LiquidGlassCard
+                refract
+                variant="elevated"
+                maxTilt={6.5}
+                glassOptions={{ scale: -78, chroma: 5, blur: 8, border: 0.08 }}
+                className="rounded-[26px] p-5 space-y-4"
+              >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
                     <span className="rounded-lg bg-[#007AFF]/10 px-2 py-0.5 text-[11px] font-semibold text-[#007AFF] dark:text-[#64B5FF]">
@@ -723,7 +736,7 @@ export const TranslationView: React.FC<TranslationViewProps> = ({ initialSubTab 
                     </div>
                   </div>
                 )}
-              </div>
+              </LiquidGlassCard>
 
               <div className="flex items-center justify-between gap-2">
                 <button
@@ -788,10 +801,13 @@ export const TranslationView: React.FC<TranslationViewProps> = ({ initialSubTab 
           {PARAGRAPH_TRANSLATIONS.map((para, idx) => {
             const rec = store.paragraphRecords[para.id];
             return (
-              <div
+              <LiquidGlassCard
                 key={para.id}
+                maxTilt={7}
+                role="button"
+                tabIndex={0}
                 onClick={() => openParagraphMock(para)}
-                className="apple-card rounded-[22px] p-4 cursor-pointer transition-transform active:scale-[0.985] space-y-2"
+                className="rounded-[24px] p-4 cursor-pointer space-y-2"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
@@ -816,7 +832,7 @@ export const TranslationView: React.FC<TranslationViewProps> = ({ initialSubTab 
                 <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400 line-clamp-2">
                   {para.zh}
                 </p>
-              </div>
+              </LiquidGlassCard>
             );
           })}
         </div>

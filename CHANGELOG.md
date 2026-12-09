@@ -2,6 +2,17 @@
 
 All notable changes to **六级通 CET-6 (cet6-master)** will be documented in this file.
 
+## [v2.1.0] - 2026-12-09
+
+### Added & Enhanced
+- **真实 Apple iOS 26 液态玻璃折射引擎（Liquid Glass）**：
+  - 引入项目级 `.agents/skills/liquid-glass`（MIT）与零依赖 `src/utils/liquid-glass.js`，在 Chromium / Android WebView 上通过 Canvas 位移贴图 + SVG `feDisplacementMap` + RGB 色散滤镜实现真实的玻璃边缘折射与棱镜光晕。
+  - 重构悬浮 5 标签底栏 `LiquidGlassDock.tsx`（含弹性滑动玻璃激活胶囊与触控微光）与深浅双色柔光折射环境背景。
+- **Card 3D 透视倾斜 + 径向反射流光 + Spring 物理阻尼回正**：
+  - 全新封装 `LiquidGlassCard.tsx`，内置二阶弹簧阻尼求解器（追踪刚度 280 / 松手欠阻尼 16，静止后自动停止 `requestAnimationFrame` 零耗电）。
+  - 支持触摸与指针实时 3D `perspective(880px)` 透视倾斜、表面径向镜面流光与 1.5px 玻璃高光边随指尖游走，并无缝融合词库闪卡的左右滑动手势。
+- **签名版 v2.1.0 Release APK**：升级 `versionCode 3` / `versionName 2.1.0`，保持与 `v2.0.0` 同一正式签名证书，支持安卓手机直接覆盖升级无损保留本地数据。
+
 ## [v2.0.0] - 2026-12-09
 
 ### Major Features (All v1.0 Roadmap Goals Completed)

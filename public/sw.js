@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cet6-master-v2';
+const CACHE_NAME = 'cet6-master-v2.1';
 const CORE_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
 
 self.addEventListener('install', (event) => {
